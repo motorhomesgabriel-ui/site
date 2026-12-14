@@ -152,6 +152,38 @@ footer a{color:#fff}
 /* Botão flutuante */
 .flutuante{position:fixed;right:20px;bottom:20px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25);border-radius:999px;padding:14px 26px}
 
+/* Filtros, galeria */
+.filtro-cat{display:flex;gap:10px;flex-wrap:wrap;margin:-16px 0 28px}
+.filtro-cat button{min-height:50px;padding:8px 20px;border-radius:999px;border:2px solid var(--petroleo);background:#fff;color:var(--petroleo);font:inherit;font-weight:700;cursor:pointer}
+.filtro-cat button[aria-pressed=true]{background:var(--petroleo);color:#fff}
+.card .foto{cursor:pointer;border:0;padding:0;width:100%;display:block}
+.card .qtd{position:absolute;right:14px;bottom:14px;background:rgba(21,24,27,.78);color:#fff;font-weight:700;padding:6px 14px;border-radius:999px;font-size:.85rem}
+.cat-tag{display:inline-block;color:var(--serra);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+dialog.galeria{border:0;padding:0;width:min(1100px,100vw);max-height:100vh;border-radius:20px;background:var(--off);color:var(--carvao)}
+dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
+.gal-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;background:#fff;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:3}
+.gal-topo h3{margin:0}
+.gal-corpo{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;padding:22px}
+.palco{position:relative;background:#15181B;border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+.palco img{width:100%;height:100%;object-fit:contain}
+.palco iframe{width:100%;height:100%;border:0}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--petroleo);font-size:1.8rem;font-weight:700;cursor:pointer}
+.seta.esq{left:12px}.seta.dir{right:12px}
+.contador{position:absolute;left:12px;bottom:12px;background:rgba(21,24,27,.78);color:#fff;padding:4px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+.miniaturas{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px}
+.miniaturas button{flex:none;width:96px;height:72px;border-radius:10px;overflow:hidden;border:3px solid transparent;padding:0;cursor:pointer;background:#ddd}
+.miniaturas button[aria-current=true]{border-color:var(--dourado)}
+.miniaturas img{width:100%;height:100%;object-fit:cover}
+.miniaturas .mv{background:#15181B;color:#fff;font-weight:700}
+.gal-info .fichas{font-size:1rem}
+.gal-info .acoes{display:grid;gap:10px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:2px solid #C9C4B5;border-radius:12px;font-weight:400;color:var(--carvao);cursor:pointer;margin:0}
+.checks input{width:24px;height:24px;min-height:0;accent-color:var(--petroleo);flex:none}
+.checks label:has(input:checked){border-color:var(--petroleo);background:#E3EEF1}
+@media (max-width:960px){
+  .gal-corpo{grid-template-columns:1fr}
+}
 @media (max-width:960px){
   .hero .wrap,.vender .wrap,.contato .wrap{grid-template-columns:1fr}
   .faixa .wrap{grid-template-columns:1fr}
@@ -258,6 +290,7 @@ footer a{color:#fff}
       <h2>Motorhomes à venda</h2>
       <p>Gostou de algum? Toque em <b>“Tenho interesse”</b> e retornamos o contato — ou chame direto no WhatsApp.</p>
     </div>
+    <div class="filtro-cat" id="filtroCat" role="group" aria-label="Filtrar por tipo" hidden></div>
     <div id="listaEstoque" class="grade" aria-live="polite"><div class="carregando">Carregando os motorhomes…</div></div>
   </div>
 </section>
@@ -340,13 +373,12 @@ footer a{color:#fff}
         <div class="campo"><label for="c_tel">Telefone / WhatsApp</label><input id="c_tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(54) 99999-9999"></div>
         <div class="campo"><label for="c_cid">Cidade</label><input id="c_cid" name="cidade" autocomplete="address-level2"></div>
       </div>
+      <div class="campo"><label for="c_mail">E-mail <span class="dica">(opcional, para receber novidades)</span></label><input id="c_mail" name="email" type="email" autocomplete="email" inputmode="email"></div>
+      <fieldset class="campo" style="border:0;padding:0;margin:0 0 18px"><legend style="font-weight:700;color:var(--petroleo);margin-bottom:6px">Que tipo de motorhome você procura? <span class="dica">(pode marcar mais de um)</span></legend>
+        <div class="checks" id="cTipos"></div></fieldset>
+      <div class="campo"><label for="c_orc">Quanto pretende investir?</label>
+        <select id="c_orc" name="valorAte"><option value="">Prefiro não dizer</option><option value="200000">Até R$ 200 mil</option><option value="350000">Até R$ 350 mil</option><option value="500000">Até R$ 500 mil</option><option value="800000">Até R$ 800 mil</option><option value="2000000">Acima de R$ 800 mil</option></select></div>
       <div class="campo"><label for="c_int">Motorhome de interesse <span class="dica">(se já tiver um em mente)</span></label><input id="c_int" name="interesse"></div>
-      <div class="duas">
-        <div class="campo"><label for="c_orc">Quanto pretende investir?</label>
-          <select id="c_orc" name="orcamento"><option value="">Prefiro não dizer</option><option>Até R$ 200 mil</option><option>R$ 200 a 350 mil</option><option>R$ 350 a 500 mil</option><option>Acima de R$ 500 mil</option></select></div>
-        <div class="campo"><label for="c_hor">Melhor horário para ligar</label>
-          <select id="c_hor" name="horario"><option>Qualquer horário</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select></div>
-      </div>
       <div class="campo"><label for="c_msg">Mensagem <span class="dica">(opcional)</span></label><textarea id="c_msg" name="mensagem"></textarea></div>
       <button class="btn btn-pri" type="submit">Enviar e aguardar o contato</button>
       <div class="aviso" role="status"></div>
@@ -365,6 +397,14 @@ footer a{color:#fff}
     </div>
   </div>
 </footer>
+
+<dialog class="galeria" id="galeria" aria-labelledby="galTitulo">
+  <div class="gal-topo"><h3 id="galTitulo"></h3><button class="btn btn-cont" id="galFechar" type="button" style="min-height:52px;padding:8px 20px">Fechar ✕</button></div>
+  <div class="gal-corpo">
+    <div><div class="palco" id="palco"></div><div class="miniaturas" id="miniaturas"></div></div>
+    <div class="gal-info" id="galInfo"></div>
+  </div>
+</dialog>
 
 <a class="btn btn-zap flutuante" id="zapFlutuante" href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
@@ -405,46 +445,125 @@ footer a{color:#fff}
   // Desenho padrão quando não há foto
   var desenho = '<svg viewBox="0 0 320 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto em breve"><rect width="320" height="200" fill="#E6E2D6"/><path d="M0 150 L70 90 L120 130 L180 70 L250 140 L320 100 V200 H0Z" fill="#7FB08F"/><circle cx="260" cy="50" r="20" fill="#C4A35A"/><g transform="translate(95 118)"><path d="M0 10 Q0 0 10 0 H95 Q105 0 111 9 L124 30 V46 H0Z" fill="#17414F"/><rect x="10" y="9" width="18" height="13" rx="2" fill="#F3F1EA"/><rect x="34" y="9" width="18" height="13" rx="2" fill="#F3F1EA"/><circle cx="26" cy="48" r="10" fill="#15181B"/><circle cx="100" cy="48" r="10" fill="#15181B"/></g><text x="160" y="190" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#17414F">Fotos em breve</text></svg>';
 
-  function fotoUrl(u){
-    u = String(u || '').trim(); if (!u) return '';
-    var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
-    if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1200';
-    return /^https?:\/\//.test(u) ? u : '';
+  var CATS = ['Integral grande', 'Integral compacto', 'Capuchino', 'Van / Camper', '4x4 / Off-road', 'Trailer'];
+  var LISTA = [], FILTRO = '';
+
+  // Tipos no formulário
+  $('#cTipos').innerHTML = CATS.map(function(c, i){ return '<label><input type="checkbox" name="interesses" value="' + esc(c) + '">' + esc(c) + '</label>'; }).join('');
+
+  // Instagram (opcional)
+  if (C.INSTAGRAM) {
+    var ig = String(C.INSTAGRAM).replace(/^@/, '');
+    var a = document.createElement('a'); a.className = 'canal'; a.href = 'https://www.instagram.com/' + encodeURIComponent(ig) + '/'; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = '<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div><div><strong>Instagram</strong><span>@' + esc(ig) + '</span></div>';
+    document.querySelector('.canais').appendChild(a);
   }
 
-  function render(lista){
+  function fotoUrl(u, w){
+    u = String(u || '').trim(); if (!u) return '';
+    var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/);
+    if (m) u = m[1];
+    if (/^[\w-]{20,}$/.test(u)) return 'https://lh3.googleusercontent.com/d/' + u + '=w' + (w || 1200);
+    return /^https?:\/\//.test(u) ? u : '';
+  }
+  function ytId(u){ var m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
+  function fichas(v){
+    return '<ul class="fichas"><li><b>Ano:</b> ' + esc(v.ano || '—') + '</li><li><b>Km:</b> ' + num(v.km) + '</li>' +
+      '<li><b>Dorme:</b> ' + esc(v.leitos || '—') + ' pessoas</li><li><b>Tamanho:</b> ' + esc(v.comprimento ? String(v.comprimento).replace('.', ',') + ' m' : '—') + '</li>' +
+      '<li><b>Combustível:</b> ' + esc(v.combustivel || '—') + '</li><li><b>Câmbio:</b> ' + esc(v.cambio || '—') + '</li></ul>';
+  }
+  function msgZap(v){ return 'Olá! Tenho interesse no ' + v.modelo + ' ' + v.ano + ' (cód. ' + v.id + ') que vi no site.'; }
+
+  function render(){
     var box = $('#listaEstoque');
+    var cats = CATS.filter(function(c){ return LISTA.some(function(v){ return v.categoria === c; }); });
+    var fc = $('#filtroCat');
+    if (cats.length > 1) {
+      fc.hidden = false;
+      fc.innerHTML = ['Todos'].concat(cats).map(function(c){ var val = c === 'Todos' ? '' : c; return '<button type="button" data-cat="' + esc(val) + '" aria-pressed="' + (FILTRO === val) + '">' + esc(c) + '</button>'; }).join('');
+    }
+    var lista = LISTA.filter(function(v){ return !FILTRO || v.categoria === FILTRO; });
     if (!lista.length){
       box.innerHTML = '<div class="vazio"><h3>Novos motorhomes chegando</h3><p>Conte para nós o que você procura e avisamos assim que chegar.</p><a class="btn btn-pri" href="#contato">Quero ser avisado</a></div>';
       return;
     }
-    lista.sort(function(a,b){ return (b.destaque === 'SIM') - (a.destaque === 'SIM'); });
     box.innerHTML = lista.map(function(v){
-      var f = fotoUrl(v.foto);
+      var f = fotoUrl((v.fotos || [])[0], 900);
+      var n = (v.fotos || []).length, temVideo = !!ytId(v.video);
       var etq = v.situacao === 'Reservado' ? '<span class="etq res">Reservado</span>' : (v.destaque === 'SIM' ? '<span class="etq">Destaque</span>' : '');
-      var msg = 'Olá! Tenho interesse no ' + v.modelo + ' ' + v.ano + ' (cód. ' + v.id + ') que vi no site.';
-      return '<article class="card"><div class="foto">' + (f ? '<img loading="lazy" src="' + esc(f) + '" alt="' + esc(v.modelo) + '">' : desenho) + etq + '</div>' +
-        '<div class="corpo"><h3>' + esc(v.modelo) + '</h3>' +
-        '<ul class="fichas"><li><b>Ano:</b> ' + esc(v.ano || '—') + '</li><li><b>Km:</b> ' + num(v.km) + '</li>' +
-        '<li><b>Dorme:</b> ' + esc(v.leitos || '—') + ' pessoas</li><li><b>Tamanho:</b> ' + esc(v.comprimento ? String(v.comprimento).replace('.', ',') + ' m' : '—') + '</li>' +
-        '<li><b>Combustível:</b> ' + esc(v.combustivel || '—') + '</li><li><b>Câmbio:</b> ' + esc(v.cambio || '—') + '</li></ul>' +
-        (v.descricao ? '<p>' + esc(v.descricao) + '</p>' : '') +
+      var qtd = (n > 1 || temVideo) ? '<span class="qtd">📷 ' + n + ' foto' + (n === 1 ? '' : 's') + (temVideo ? ' · ▶ vídeo' : '') + '</span>' : '';
+      return '<article class="card"><button type="button" class="foto" data-abrir="' + esc(v.id) + '" aria-label="Ver fotos do ' + esc(v.modelo) + '">' + (f ? '<img loading="lazy" src="' + esc(f) + '" alt="">' : desenho) + etq + qtd + '</button>' +
+        '<div class="corpo">' + (v.categoria ? '<span class="cat-tag">' + esc(v.categoria) + '</span>' : '') + '<h3>' + esc(v.modelo) + '</h3>' + fichas(v) +
         '<div class="preco">' + brl(v.preco) + '</div>' +
-        '<div class="acoes"><button class="btn btn-pri" data-int="' + esc(v.modelo + ' ' + v.ano + ' (' + v.id + ')') + '">Tenho interesse</button>' +
-        '<a class="btn btn-zap" target="_blank" rel="noopener" href="' + esc(zap(msg)) + '">Perguntar no WhatsApp</a></div></div></article>';
+        '<div class="acoes"><button class="btn btn-pri" data-abrir="' + esc(v.id) + '">Ver fotos e detalhes</button>' +
+        '<a class="btn btn-zap" target="_blank" rel="noopener" href="' + esc(zap(msgZap(v))) + '">Perguntar no WhatsApp</a></div></div></article>';
     }).join('');
   }
 
-  $('#listaEstoque').addEventListener('click', function(e){
+  // Galeria
+  var G = { v: null, i: 0, itens: [] };
+  function mostrar(i){
+    var it = G.itens; if (!it.length) return;
+    G.i = (i + it.length) % it.length;
+    var x = it[G.i], p = $('#palco');
+    p.innerHTML = (x.tipo === 'video'
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/' + x.id + '?rel=0" title="Vídeo do motorhome" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+      : (x.url ? '<img src="' + esc(x.url) + '" alt="Foto ' + (G.i + 1) + ' de ' + it.length + '">' : desenho)) +
+      (it.length > 1 ? '<button class="seta esq" type="button" aria-label="Foto anterior" data-pass="-1">‹</button><button class="seta dir" type="button" aria-label="Próxima foto" data-pass="1">›</button><span class="contador">' + (G.i + 1) + ' de ' + it.length + '</span>' : '');
+    [].forEach.call(document.querySelectorAll('#miniaturas button'), function(b, k){ b.setAttribute('aria-current', k === G.i); });
+  }
+  function abrir(id, semHash){
+    var v = LISTA.filter(function(x){ return String(x.id) === String(id); })[0]; if (!v) return;
+    G.v = v;
+    G.itens = (v.fotos || []).map(function(f){ return { tipo: 'foto', url: fotoUrl(f, 1600), mini: fotoUrl(f, 200) }; }).filter(function(x){ return x.url; });
+    var y = ytId(v.video); if (y) G.itens.push({ tipo: 'video', id: y });
+    if (!G.itens.length) G.itens = [{ tipo: 'foto', url: '' }];
+    $('#galTitulo').textContent = v.modelo;
+    $('#miniaturas').innerHTML = G.itens.length > 1 ? G.itens.map(function(x, k){
+      return x.tipo === 'video' ? '<button type="button" class="mv" data-ir="' + k + '" aria-label="Ver vídeo">▶ Vídeo</button>' : '<button type="button" data-ir="' + k + '" aria-label="Ver foto ' + (k + 1) + '"><img src="' + esc(x.mini) + '" alt="" loading="lazy"></button>';
+    }).join('') : '';
+    $('#galInfo').innerHTML = (v.categoria ? '<span class="cat-tag">' + esc(v.categoria) + '</span>' : '') + (v.situacao === 'Reservado' ? '<p><b>Este motorhome está reservado.</b> Fale com a gente sobre opções parecidas.</p>' : '') +
+      fichas(v) + (v.descricao ? '<p>' + esc(v.descricao).replace(/\n/g, '<br>') + '</p>' : '') +
+      '<div class="preco">' + brl(v.preco) + '</div><div class="acoes"><a class="btn btn-zap" target="_blank" rel="noopener" href="' + esc(zap(msgZap(v))) + '">Conversar no WhatsApp</a>' +
+      '<button class="btn btn-pri" type="button" data-int="' + esc(v.modelo + ' ' + v.ano + ' (' + v.id + ')') + '">Quero que me liguem</button></div>';
+    mostrar(0);
+    var dlg = $('#galeria'); if (!dlg.open) dlg.showModal();
+    if (!semHash) try { history.replaceState(null, '', '#mh-' + v.id); } catch(e){}
+  }
+  function fechar(){ var dlg = $('#galeria'); if (dlg.open) dlg.close(); }
+  $('#galeria').addEventListener('close', function(){ $('#palco').innerHTML = ''; try { if (/^#mh-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch(e){} });
+  $('#galFechar').onclick = fechar;
+  $('#galeria').addEventListener('click', function(e){
+    if (e.target === this) return fechar();
+    var p = e.target.closest('[data-pass]'); if (p) return mostrar(G.i + Number(p.getAttribute('data-pass')));
+    var r = e.target.closest('[data-ir]'); if (r) return mostrar(Number(r.getAttribute('data-ir')));
+  });
+  document.addEventListener('keydown', function(e){
+    if (!$('#galeria').open) return;
+    if (e.key === 'ArrowRight') mostrar(G.i + 1);
+    if (e.key === 'ArrowLeft') mostrar(G.i - 1);
+  });
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-abrir]'); if (a) return abrir(a.getAttribute('data-abrir'));
+    var c = e.target.closest('[data-cat]'); if (c) { FILTRO = c.getAttribute('data-cat'); return render(); }
     var b = e.target.closest('[data-int]'); if (!b) return;
+    fechar();
     $('#c_tipo').value = 'Quer comprar';
     $('#c_int').value = b.getAttribute('data-int');
+    if (G.v && G.v.categoria) [].forEach.call(document.querySelectorAll('#cTipos input'), function(x){ if (x.value === G.v.categoria) x.checked = true; });
     document.getElementById('contato').scrollIntoView();
     setTimeout(function(){ $('#c_nome').focus(); }, 400);
   });
 
-  if (!C.API || C.API.indexOf('http') !== 0) { render([]); }
-  else fetch(C.API + '?acao=estoque').then(function(r){return r.json()}).then(function(d){ render(d.estoque || []); })
+  function abrirPeloLink(){ var m = location.hash.match(/^#mh-(.+)$/); if (m) abrir(decodeURIComponent(m[1]), true); }
+  window.addEventListener('hashchange', abrirPeloLink);
+
+  if (!C.API || C.API.indexOf('http') !== 0) { render(); }
+  else fetch(C.API + '?acao=estoque').then(function(r){return r.json()}).then(function(d){
+      LISTA = (d.estoque || []).sort(function(a,b){ return (b.destaque === 'SIM') - (a.destaque === 'SIM'); });
+      render(); abrirPeloLink();
+    })
     .catch(function(){ $('#listaEstoque').innerHTML = '<div class="vazio"><p>Não conseguimos carregar a lista agora. Chame a gente no WhatsApp que enviamos as opções.</p></div>'; });
 
   // Formulários
@@ -452,12 +571,17 @@ footer a{color:#fff}
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var av = form.querySelector('.aviso'), bt = form.querySelector('button[type=submit]');
-      var d = {}; new FormData(form).forEach(function(v,k){ d[k] = v; });
+      var d = {}, tipos = [];
+      new FormData(form).forEach(function(v,k){ if (k === 'interesses') tipos.push(v); else d[k] = v; });
+      d.interesses = tipos.join(', ');
       av.className = 'aviso';
       var faltando = [];
       if (!d.nome || d.nome.trim().length < 2) faltando.push('seu nome');
       if (!d.telefone || d.telefone.replace(/\D/g,'').length < 10) faltando.push('um telefone com DDD');
       if (faltando.length){ av.className = 'aviso erro'; av.textContent = 'Por favor, preencha ' + faltando.join(' e ') + '.'; return; }
+      if (form.id === 'formVender') {
+        d.veiculo = [d.veiculo, d.km ? d.km + ' km' : '', d.valor ? 'pretende ' + d.valor : ''].filter(Boolean).join(' · ');
+      }
       d.acao = 'lead';
       bt.disabled = true; var txt = bt.textContent; bt.textContent = 'Enviando…';
       fetch(C.API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d) })
