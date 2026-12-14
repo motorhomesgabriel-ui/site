@@ -7,5 +7,9 @@ window.GM_CONFIG = {
   // Telefone para exibir no site
   TELEFONE_EXIBICAO: '(54) 99945-4307',
   EMAIL: 'motorhomesgabriel@gmail.com',
-  CIDADE: 'Rio Grande do Sul'
+  CIDADE: 'Rio Grande do Sul',
+  // Instagram da loja (sem @). Deixe vazio para não mostrar.
+  INSTAGRAM: '',
+  // Endereço do site (usado nos links enviados aos clientes)
+  SITE_URL: 'https://motorhomesgabriel-ui.github.io/site/'
 };
