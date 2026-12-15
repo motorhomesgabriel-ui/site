@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel Motorhomes · Compra e venda de motorhomes</title>
-<meta name="description" content="Compra, venda e consignação de motorhomes com atendimento próximo, sem pressa e sem complicação.">
+<meta name="description" content="Compra e venda de motorhomes por intermediação, com atendimento próximo, sem pressa e sem complicação.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 565' role='img' aria-label='Gabriel Motorhomes'%3E%3Cdefs%3E%3CclipPath id='gmc'%3E%3Ccircle cx='275' cy='283' r='168'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M443.5 141.6 A220 220 0 1 0 495 283' fill='none' stroke='%2317414F' stroke-width='56'/%3E%3Crect x='258' y='248' width='267' height='57' fill='%2317414F'/%3E%3Cg clip-path='url(%23gmc)'%3E%3Cpath d='M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z' fill='%234C8B63'/%3E%3Cpath d='M218 442 L285 362 L348 438 L348 520 L218 520Z' fill='%237FB08F'/%3E%3C/g%3E%3Ccircle cx='191' cy='183' r='33' fill='%23C4A35A'/%3E%3Cpath d='M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z' fill='%234C8B63'/%3E%3Crect x='258' y='212' width='165' height='6' fill='%23C4A35A'/%3E%3Crect x='276' y='172' width='28' height='23' rx='3' fill='%23F3F1EA'/%3E%3Crect x='313' y='172' width='28' height='23' rx='3' fill='%23F3F1EA'/%3E%3Crect x='350' y='172' width='18' height='38' rx='3' fill='%23F3F1EA'/%3E%3Cpath d='M380 167 H393 L405 192 H380Z' fill='%23F3F1EA'/%3E%3Ccircle cx='295' cy='232' r='17' fill='%2317414F' stroke='%23F3F1EA' stroke-width='4'/%3E%3Ccircle cx='295' cy='232' r='5' fill='%234C8B63'/%3E%3Ccircle cx='390' cy='232' r='17' fill='%2317414F' stroke='%23F3F1EA' stroke-width='4'/%3E%3Ccircle cx='390' cy='232' r='5' fill='%234C8B63'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -181,6 +181,19 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
 .checks label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:2px solid #C9C4B5;border-radius:12px;font-weight:400;color:var(--carvao);cursor:pointer;margin:0}
 .checks input{width:24px;height:24px;min-height:0;accent-color:var(--petroleo);flex:none}
 .checks label:has(input:checked){border-color:var(--petroleo);background:#E3EEF1}
+.checks small{color:#555;font-size:.85em}
+.checks{grid-template-columns:repeat(3,1fr)}
+@media (max-width:600px){.checks{grid-template-columns:1fr}}
+.marca-mh{margin-bottom:6px}
+.marca-mh span{display:inline-block;background:var(--petroleo);color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.04em;padding:4px 12px;border-radius:999px}
+.marca-mh img{height:34px;width:auto;max-width:160px;object-fit:contain;display:block}
+.opc-mini{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}
+.opc-mini span{width:38px;height:38px;border-radius:10px;background:var(--off);display:grid;place-items:center;font-size:1.15rem;border:1px solid var(--linha)}
+.opc-mini .mais{font-size:.85rem;font-weight:700;color:var(--petroleo);width:auto;padding:0 10px}
+.opc-tit{font-family:inherit;font-size:1.05rem;color:var(--petroleo);margin:4px 0 8px}
+.opc-lista{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opc-lista li{display:flex;gap:10px;align-items:center;background:var(--off);border-radius:10px;padding:8px 10px;font-size:.95rem}
+.opc-lista li span{font-size:1.2rem}
 @media (max-width:960px){
   .gal-corpo{grid-template-columns:1fr}
 }
@@ -245,7 +258,7 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="selo">Compra · Venda · Consignação</span>
+      <span class="selo">Compra · Venda · Intermediação</span>
       <h1>O motorhome certo para a próxima estrada.</h1>
       <p class="lead">Na Gabriel Motorhomes você conversa com gente de verdade. Explicamos tudo com calma, mostramos cada detalhe do veículo e cuidamos da papelada junto com você.</p>
       <div class="acoes">
@@ -311,7 +324,7 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
   <div class="wrap">
     <div>
       <h2>Quer vender o seu motorhome?</h2>
-      <p style="font-size:1.1rem">Avaliamos o seu veículo e apresentamos as opções: <b>compra direta</b> ou <b>venda em consignação</b>, em que nós anunciamos, atendemos os interessados e cuidamos da negociação.</p>
+      <p style="font-size:1.1rem">Trabalhamos com <b>intermediação</b>: o motorhome continua no seu nome, e nós anunciamos, atendemos os interessados e cuidamos da negociação. Tudo combinado antes, em contrato.</p>
       <ul>
         <li>Avaliação sem compromisso</li>
         <li>Você não precisa atender ligações de estranhos</li>
@@ -346,7 +359,7 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
     <div class="titulo-sec"><h2>Perguntas frequentes</h2></div>
     <details><summary>Posso ver o motorhome antes de comprar?</summary><p>Claro. Marcamos um horário para você ver o veículo pessoalmente, ligar os equipamentos e tirar todas as dúvidas, sem pressa.</p></details>
     <details><summary>Vocês aceitam o meu motorhome como parte do pagamento?</summary><p>Podemos avaliar. Preencha o formulário “Quero vender” ou chame no WhatsApp e conversamos sobre a melhor forma.</p></details>
-    <details><summary>Como funciona a venda em consignação?</summary><p>O motorhome continua sendo seu enquanto anunciamos e atendemos os interessados. Quando aparece um comprador, negociamos e cuidamos da documentação. Os detalhes e valores são combinados antes, por escrito.</p></details>
+    <details><summary>Como funciona a venda por intermediação?</summary><p>O motorhome continua no seu nome enquanto anunciamos e atendemos os interessados. Ele pode ficar no pátio da loja ou com você. Quando aparece um comprador, negociamos e cuidamos da documentação. A comissão e os detalhes são combinados antes, em contrato.</p></details>
     <details><summary>Vocês ajudam com financiamento?</summary><p>Converse com a gente sobre as formas de pagamento. Explicamos as opções disponíveis para o seu caso.</p></details>
     <details><summary>Nunca dirigi um motorhome. É difícil?</summary><p>Na entrega explicamos o funcionamento de tudo: água, energia, gás, banheiro e cuidados na estrada. Pode perguntar quantas vezes quiser.</p></details>
   </div>
@@ -392,7 +405,7 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
   <div class="wrap">
     <div class="selo-rodape" role="img" aria-label="Gabriel Motorhomes"><span class="marca"><svg class="sb" viewBox="0 0 560 565" aria-hidden="true"><defs><clipPath id="gmc2"><circle cx="275" cy="283" r="168"/></clipPath></defs><path d="M443.5 141.6 A220 220 0 1 0 495 283" fill="none" stroke="#17414F" stroke-width="56"/><rect x="258" y="248" width="267" height="57" fill="#17414F"/><g clip-path="url(#gmc2)"><path d="M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z" fill="#4C8B63"/><path d="M218 442 L285 362 L348 438 L348 520 L218 520Z" fill="#7FB08F"/></g><circle cx="191" cy="183" r="33" fill="#C4A35A"/><path d="M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z" fill="#4C8B63"/><rect x="258" y="212" width="165" height="6" fill="#C4A35A"/><rect x="276" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="313" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="350" y="172" width="18" height="38" rx="3" fill="#F3F1EA"/><path d="M380 167 H393 L405 192 H380Z" fill="#F3F1EA"/><circle cx="295" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="295" cy="232" r="5" fill="#4C8B63"/><circle cx="390" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="390" cy="232" r="5" fill="#4C8B63"/></svg><span class="nm"><b>Gabriel</b><small>MOTORHOMES</small></span></span></div>
     <div>
-      <p style="margin:0">Compra, venda e consignação de motorhomes<br><span id="rodCidade"></span></p>
+      <p style="margin:0">Compra e venda de motorhomes por intermediação<br><span id="rodCidade"></span></p>
       <p style="margin:8px 0 0"><span id="rodTel"></span> · <a id="rodMail" href="#"></a></p>
     </div>
   </div>
@@ -445,11 +458,12 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
   // Desenho padrão quando não há foto
   var desenho = '<svg viewBox="0 0 320 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto em breve"><rect width="320" height="200" fill="#E6E2D6"/><path d="M0 150 L70 90 L120 130 L180 70 L250 140 L320 100 V200 H0Z" fill="#7FB08F"/><circle cx="260" cy="50" r="20" fill="#C4A35A"/><g transform="translate(95 118)"><path d="M0 10 Q0 0 10 0 H95 Q105 0 111 9 L124 30 V46 H0Z" fill="#17414F"/><rect x="10" y="9" width="18" height="13" rx="2" fill="#F3F1EA"/><rect x="34" y="9" width="18" height="13" rx="2" fill="#F3F1EA"/><circle cx="26" cy="48" r="10" fill="#15181B"/><circle cx="100" cy="48" r="10" fill="#15181B"/></g><text x="160" y="190" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#17414F">Fotos em breve</text></svg>';
 
-  var CATS = ['Integral grande', 'Integral compacto', 'Capuchino', 'Van / Camper', '4x4 / Off-road', 'Trailer'];
+  var CATS = ['Grande', 'Médio', 'Compacto'];
+  var CAT_DICA = { 'Grande': 'integrais grandes e 4x4', 'Médio': 'cerca de 7 a 7,5 m', 'Compacto': 'vans' };
   var LISTA = [], FILTRO = '';
 
   // Tipos no formulário
-  $('#cTipos').innerHTML = CATS.map(function(c, i){ return '<label><input type="checkbox" name="interesses" value="' + esc(c) + '">' + esc(c) + '</label>'; }).join('');
+  $('#cTipos').innerHTML = CATS.map(function(c, i){ return '<label><input type="checkbox" name="interesses" value="' + esc(c) + '"><span><b>' + esc(c) + '</b><br><small>' + esc(CAT_DICA[c]) + '</small></span></label>'; }).join('');
 
   // Instagram (opcional)
   if (C.INSTAGRAM) {
@@ -472,7 +486,22 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
       '<li><b>Dorme:</b> ' + esc(v.leitos || '—') + ' pessoas</li><li><b>Tamanho:</b> ' + esc(v.comprimento ? String(v.comprimento).replace('.', ',') + ' m' : '—') + '</li>' +
       '<li><b>Combustível:</b> ' + esc(v.combustivel || '—') + '</li><li><b>Câmbio:</b> ' + esc(v.cambio || '—') + '</li></ul>';
   }
-  function msgZap(v){ return 'Olá! Tenho interesse no ' + v.modelo + ' ' + v.ano + ' (cód. ' + v.id + ') que vi no site.'; }
+  function nomeV(v){ return [v.marca, v.modelo].filter(Boolean).join(' '); }
+  function msgZap(v){ return 'Olá! Tenho interesse no ' + nomeV(v) + ' ' + (v.ano || '') + ' (cód. ' + v.id + ') que vi no site.'; }
+  var ICONES = [[/ar.?condicionado|climatiz/i,'❄️'],[/aquecedor|calefa/i,'🔥'],[/solar/i,'☀️'],[/inversor|bateria/i,'🔋'],[/gerador/i,'⚡'],[/sapata|nivelad/i,'🛠️'],[/toldo/i,'⛱️'],[/cozinha|fog[aã]o|cooktop/i,'🍳'],[/tv|televis/i,'📺'],[/banheiro|chuveiro|wc/i,'🚿'],[/[aá]gua quente|boiler/i,'♨️'],[/geladeira|refrigerador|freezer/i,'🧊'],[/micro.?ondas|forno/i,'🍲'],[/cama/i,'🛏️'],[/c[aâ]mera|r[eé]/i,'📷'],[/bagageiro|ba[uú]/i,'🧳'],[/bicicleta|bike/i,'🚲'],[/wi.?fi|internet|starlink/i,'📶'],[/cervej|chopeira/i,'🍺'],[/som|r[aá]dio|multim/i,'🎵'],[/engate|reboque/i,'🔗'],[/tanque|caixa d/i,'💧'],[/moto/i,'🏍️'],[/churrasq/i,'🍖']];
+  function icone(o){ for (var i = 0; i < ICONES.length; i++) if (ICONES[i][0].test(o)) return ICONES[i][1]; return '✔️'; }
+  function marcaHtml(v){
+    if (!v.marca) return '';
+    return '<div class="marca-mh">' + (v.marcaLogo ? '<img src="' + esc(v.marcaLogo) + '" alt="' + esc(v.marca) + '" loading="lazy">' : '<span>' + esc(v.marca) + '</span>') + '</div>';
+  }
+  function opcResumo(v){
+    var o = v.opcionais || []; if (!o.length) return '';
+    return '<div class="opc-mini" title="Itens">' + o.slice(0, 6).map(function(x){ return '<span title="' + esc(x) + '">' + icone(x) + '</span>'; }).join('') + (o.length > 6 ? '<span class="mais">+' + (o.length - 6) + '</span>' : '') + '</div>';
+  }
+  function opcLista(v){
+    var o = v.opcionais || []; if (!o.length) return '';
+    return '<h4 class="opc-tit">Itens deste motorhome</h4><ul class="opc-lista">' + o.map(function(x){ return '<li><span aria-hidden="true">' + icone(x) + '</span>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  }
 
   function render(){
     var box = $('#listaEstoque');
@@ -492,8 +521,8 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
       var n = (v.fotos || []).length, temVideo = !!ytId(v.video);
       var etq = v.situacao === 'Reservado' ? '<span class="etq res">Reservado</span>' : (v.destaque === 'SIM' ? '<span class="etq">Destaque</span>' : '');
       var qtd = (n > 1 || temVideo) ? '<span class="qtd">📷 ' + n + ' foto' + (n === 1 ? '' : 's') + (temVideo ? ' · ▶ vídeo' : '') + '</span>' : '';
-      return '<article class="card"><button type="button" class="foto" data-abrir="' + esc(v.id) + '" aria-label="Ver fotos do ' + esc(v.modelo) + '">' + (f ? '<img loading="lazy" src="' + esc(f) + '" alt="">' : desenho) + etq + qtd + '</button>' +
-        '<div class="corpo">' + (v.categoria ? '<span class="cat-tag">' + esc(v.categoria) + '</span>' : '') + '<h3>' + esc(v.modelo) + '</h3>' + fichas(v) +
+      return '<article class="card"><button type="button" class="foto" data-abrir="' + esc(v.id) + '" aria-label="Ver fotos do ' + esc(nomeV(v)) + '">' + (f ? '<img loading="lazy" src="' + esc(f) + '" alt="">' : desenho) + etq + qtd + '</button>' +
+        '<div class="corpo">' + marcaHtml(v) + (v.categoria ? '<span class="cat-tag">Motorhome ' + esc(v.categoria).toLowerCase() + '</span>' : '') + '<h3>' + esc(v.modelo) + '</h3>' + fichas(v) + opcResumo(v) +
         '<div class="preco">' + brl(v.preco) + '</div>' +
         '<div class="acoes"><button class="btn btn-pri" data-abrir="' + esc(v.id) + '">Ver fotos e detalhes</button>' +
         '<a class="btn btn-zap" target="_blank" rel="noopener" href="' + esc(zap(msgZap(v))) + '">Perguntar no WhatsApp</a></div></div></article>';
@@ -518,14 +547,14 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
     G.itens = (v.fotos || []).map(function(f){ return { tipo: 'foto', url: fotoUrl(f, 1600), mini: fotoUrl(f, 200) }; }).filter(function(x){ return x.url; });
     var y = ytId(v.video); if (y) G.itens.push({ tipo: 'video', id: y });
     if (!G.itens.length) G.itens = [{ tipo: 'foto', url: '' }];
-    $('#galTitulo').textContent = v.modelo;
+    $('#galTitulo').textContent = nomeV(v);
     $('#miniaturas').innerHTML = G.itens.length > 1 ? G.itens.map(function(x, k){
       return x.tipo === 'video' ? '<button type="button" class="mv" data-ir="' + k + '" aria-label="Ver vídeo">▶ Vídeo</button>' : '<button type="button" data-ir="' + k + '" aria-label="Ver foto ' + (k + 1) + '"><img src="' + esc(x.mini) + '" alt="" loading="lazy"></button>';
     }).join('') : '';
-    $('#galInfo').innerHTML = (v.categoria ? '<span class="cat-tag">' + esc(v.categoria) + '</span>' : '') + (v.situacao === 'Reservado' ? '<p><b>Este motorhome está reservado.</b> Fale com a gente sobre opções parecidas.</p>' : '') +
-      fichas(v) + (v.descricao ? '<p>' + esc(v.descricao).replace(/\n/g, '<br>') + '</p>' : '') +
+    $('#galInfo').innerHTML = marcaHtml(v) + (v.categoria ? '<span class="cat-tag">Motorhome ' + esc(v.categoria).toLowerCase() + '</span>' : '') + (v.situacao === 'Reservado' ? '<p><b>Este motorhome está reservado.</b> Fale com a gente sobre opções parecidas.</p>' : '') +
+      fichas(v) + opcLista(v) + (v.descricao ? '<p>' + esc(v.descricao).replace(/\n/g, '<br>') + '</p>' : '') +
       '<div class="preco">' + brl(v.preco) + '</div><div class="acoes"><a class="btn btn-zap" target="_blank" rel="noopener" href="' + esc(zap(msgZap(v))) + '">Conversar no WhatsApp</a>' +
-      '<button class="btn btn-pri" type="button" data-int="' + esc(v.modelo + ' ' + v.ano + ' (' + v.id + ')') + '">Quero que me liguem</button></div>';
+      '<button class="btn btn-pri" type="button" data-int="' + esc(nomeV(v) + ' ' + (v.ano || '') + ' (' + v.id + ')') + '">Quero que me liguem</button></div>';
     mostrar(0);
     var dlg = $('#galeria'); if (!dlg.open) dlg.showModal();
     if (!semHash) try { history.replaceState(null, '', '#mh-' + v.id); } catch(e){}
