@@ -281,7 +281,8 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
     <a href="#" class="logo" aria-label="Gabriel Motorhomes — início" style="text-decoration:none"><span class="marca"><svg class="sb" viewBox="0 0 560 565" aria-hidden="true"><defs><clipPath id="gmc1"><circle cx="275" cy="283" r="168"/></clipPath></defs><path d="M443.5 141.6 A220 220 0 1 0 495 283" fill="none" stroke="#17414F" stroke-width="56"/><rect x="258" y="248" width="267" height="57" fill="#17414F"/><g clip-path="url(#gmc1)"><path d="M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z" fill="#4C8B63"/><path d="M218 442 L285 362 L348 438 L348 520 L218 520Z" fill="#7FB08F"/></g><circle cx="191" cy="183" r="33" fill="#C4A35A"/><path d="M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z" fill="#4C8B63"/><rect x="258" y="212" width="165" height="6" fill="#C4A35A"/><rect x="276" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="313" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="350" y="172" width="18" height="38" rx="3" fill="#F3F1EA"/><path d="M380 167 H393 L405 192 H380Z" fill="#F3F1EA"/><circle cx="295" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="295" cy="232" r="5" fill="#4C8B63"/><circle cx="390" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="390" cy="232" r="5" fill="#4C8B63"/></svg><span class="nm"><b>Gabriel<sup>®</sup></b><span class="mc"><small>MOTORHOMES</small><span class="cid"><i></i>GRAMADO / RS<i></i></span></span></span></span></a>
     <button class="btn btn-cont abrir-menu" id="abrirMenu" aria-expanded="false" aria-controls="menu">☰ Menu</button>
     <nav class="menu" id="menu" aria-label="Menu principal">
-      <a href="#estoque">Motorhomes novos e seminovos</a>
+      <a href="#estoque" data-aba="novos">Motorhomes novos</a>
+      <a href="#estoque" data-aba="semi">Motorhomes seminovos</a>
       <a href="#vender">Quero vender</a>
       <a href="#quem-somos">Quem somos</a>
       <a href="#contato">Contato</a>
@@ -297,7 +298,8 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
       <h1>O motorhome certo para a próxima estrada.</h1>
       <p class="lead">Na Gabriel Motorhomes você conversa com gente de verdade. Explicamos tudo com calma, mostramos cada detalhe do veículo e cuidamos da papelada junto com você.</p>
       <div class="acoes">
-        <a class="btn btn-pri" href="#estoque">Ver motorhomes novos e seminovos</a>
+        <a class="btn btn-pri" href="#estoque" data-aba="novos">Motorhomes novos</a>
+        <a class="btn btn-pri" href="#estoque" data-aba="semi">Motorhomes seminovos</a>
         <a class="btn btn-cont" href="#vender">Quero vender o meu</a>
       </div>
     </div>
@@ -619,8 +621,8 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
     if (ab) {
       var novos = ab.getAttribute('data-aba') === 'novos';
       $('#abaSemi').hidden = novos; $('#abaNovos').hidden = !novos;
-      [].forEach.call(document.querySelectorAll('[data-aba]'), function(x){ x.setAttribute('aria-pressed', x === ab); });
-      return;
+      [].forEach.call(document.querySelectorAll('.filtro-cat [data-aba]'), function(x){ x.setAttribute('aria-pressed', (x.getAttribute('data-aba') === 'novos') === novos); });
+      if (ab.tagName !== 'A') return;
     }
     var l = e.target.closest('[data-ligar]'); if (!l) return;
     fechar();
