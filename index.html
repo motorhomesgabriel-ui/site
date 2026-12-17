@@ -91,8 +91,13 @@ section.bloco{padding:80px 0}
 .card .etq.res{background:#fff;color:var(--petroleo);border:2px solid var(--petroleo)}
 .card .corpo{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:1.3rem}
-.fichas{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:6px 0 16px;padding:0;list-style:none;font-size:.95rem}
-.fichas li b{color:var(--petroleo)}
+.fichas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 16px;padding:0;list-style:none;font-size:.95rem}
+.fichas li{display:flex;align-items:center;gap:8px;background:var(--off);border:1px solid var(--linha);border-radius:12px;padding:8px;min-width:0}
+.fichas svg{width:30px;height:30px;flex:none;color:var(--petroleo)}
+.fichas svg .cinto{stroke:var(--dourado);stroke-width:2}
+.fichas span{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.fichas small{font-size:.74rem;color:#5b6b70;text-transform:uppercase;letter-spacing:.02em;font-weight:700}
+.fichas b{color:var(--petroleo);font-size:1rem;white-space:nowrap}
 .preco{font-size:1.6rem;font-weight:700;color:var(--petroleo);margin:auto 0 16px}
 .card .acoes{display:grid;gap:10px}
 .vazio{background:#fff;border:2px dashed var(--linha);border-radius:20px;padding:40px;text-align:center}
@@ -223,7 +228,7 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
 .opc-tit{font-family:inherit;font-size:1.05rem;color:var(--petroleo);margin:4px 0 8px}
 .opc-lista{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opc-lista li{display:flex;gap:10px;align-items:center;background:var(--off);border-radius:10px;padding:8px 10px;font-size:.95rem}
-.opc-lista li span{font-size:1.2rem}
+.opc-lista li span{font-size:1.2rem;width:1.5em;text-align:center;flex:none}
 @media (max-width:960px){
   .gal-corpo{grid-template-columns:1fr}
 }
@@ -521,26 +526,39 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
     return /^https?:\/\//.test(u) ? u : '';
   }
   function ytId(u){ var m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
+  var IC = {
+    viaja: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.5 6 15.5a1.5 1.5 0 0 0 1.5 1.3H13"/><circle cx="10.5" cy="4" r="2"/><path d="M10 7.2l1 5.8h5.5l1 6.5"/><path d="M4 20.5h9"/><path class="cinto" d="M12.4 7.4 9.2 12.4"/></svg>',
+    dorme: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6v13M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="6.5" cy="11.5" r="1.8"/></svg>',
+    ano: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    km: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5l4-4"/><circle cx="12" cy="14" r="1.3"/><path d="M7 20h10"/></svg>',
+    tam: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M6 9l-3 3 3 3M18 9l3 3-3 3"/><path d="M8 7v2M12 6v3M16 7v2"/></svg>',
+    comb: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3.5 21h13M5 10h10"/><path d="M15 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>',
+    cambio: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="6" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><path d="M6 6.6v10.8M12 6.6v10.8M18 6.6V12H6"/></svg>'
+  };
+  function ficha(ic, rot, val){ return val ? '<li title="' + rot + '">' + IC[ic] + '<span><small>' + rot + '</small><b>' + esc(val) + '</b></span></li>' : ''; }
   function fichas(v){
-    return '<ul class="fichas"><li><b>Ano:</b> ' + esc(v.ano || '—') + '</li><li><b>Km:</b> ' + num(v.km) + '</li>' +
-      '<li><b>Dorme:</b> ' + esc(v.leitos || '—') + ' pessoas</li><li><b>Tamanho:</b> ' + esc(v.comprimento ? String(v.comprimento).replace('.', ',') + ' m' : '—') + '</li>' +
-      '<li><b>Combustível:</b> ' + esc(v.combustivel || '—') + '</li><li><b>Câmbio:</b> ' + esc(v.cambio || '—') + '</li></ul>';
+    var p = function(n){ return n ? n + (Number(n) === 1 ? ' pessoa' : ' pessoas') : ''; };
+    return '<ul class="fichas">' +
+      ficha('viaja', 'Viaja', p(v.assentos)) + ficha('dorme', 'Dorme', p(v.leitos)) +
+      ficha('ano', 'Ano', v.ano) + ficha('km', 'Km', v.km !== '' && v.km != null ? num(v.km) + ' km' : '') +
+      ficha('tam', 'Tamanho', v.comprimento ? String(v.comprimento).replace('.', ',') + ' m' : '') +
+      ficha('comb', 'Combustível', v.combustivel) + ficha('cambio', 'Câmbio', v.cambio) + '</ul>';
   }
   function nomeV(v){ return [v.marca, v.modelo].filter(Boolean).join(' '); }
   function msgZap(v){ return 'Olá! Tenho interesse no ' + nomeV(v) + ' ' + (v.ano || '') + ' (cód. ' + v.id + ') que vi no site.'; }
-  var ICONES = [[/ar.?condicionado|climatiz/i,'❄️'],[/aquecedor|calefa/i,'🔥'],[/solar/i,'☀️'],[/inversor|bateria/i,'🔋'],[/gerador/i,'⚡'],[/sapata|nivelad/i,'🛠️'],[/toldo/i,'⛱️'],[/cozinha|fog[aã]o|cooktop/i,'🍳'],[/tv|televis/i,'📺'],[/banheiro|chuveiro|wc/i,'🚿'],[/[aá]gua quente|boiler/i,'♨️'],[/geladeira|refrigerador|freezer/i,'🧊'],[/micro.?ondas|forno/i,'🍲'],[/cama/i,'🛏️'],[/c[aâ]mera|r[eé]/i,'📷'],[/bagageiro|ba[uú]/i,'🧳'],[/bicicleta|bike/i,'🚲'],[/wi.?fi|internet|starlink/i,'📶'],[/cervej|chopeira/i,'🍺'],[/som|r[aá]dio|multim/i,'🎵'],[/engate|reboque/i,'🔗'],[/tanque|caixa d/i,'💧'],[/moto/i,'🏍️'],[/churrasq/i,'🍖']];
-  function icone(o){ for (var i = 0; i < ICONES.length; i++) if (ICONES[i][0].test(o)) return ICONES[i][1]; return '✔️'; }
+  var ICONES = [[/piloto autom/i,'🎛️'],[/teto solar|claraboia/i,'🌤️'],[/maxiclima|exaustor|ventila/i,'🌀'],[/ar.?condicionado|climatiz/i,'❄️'],[/aquecedor|calefa/i,'🔥'],[/solar/i,'☀️'],[/inversor|bateria/i,'🔋'],[/gerador/i,'⚡'],[/sapata|nivelad/i,'🛠️'],[/toldo/i,'⛱️'],[/toalheiro/i,'♨️'],[/lava|secadora/i,'🧺'],[/lou[cç]a|pratos|talheres/i,'🍽️'],[/micro.?ondas|forno/i,'🍲'],[/cozinha|fog[aã]o|cooktop/i,'🍳'],[/\btvs?\b|televis/i,'📺'],[/c[aâ]mera|r[eé]\b/i,'📷'],[/banheiro|chuveiro|\bwc\b|\bbox\b/i,'🚿'],[/[aá]gua quente|boiler/i,'♨️'],[/geladeira|refrigerador|freezer/i,'🧊'],[/cama/i,'🛏️'],[/banco|poltrona|assento/i,'💺'],[/escada/i,'🪜'],[/ilumina|\bluz|\bled/i,'💡'],[/janela/i,'🪟'],[/\baros?\b|rodas?\b|pneu/i,'🛞'],[/moto/i,'🏍️'],[/tulha|bagageiro|ba[uú]\b|bagagem/i,'🧳'],[/bicicleta|bike/i,'🚲'],[/wi.?fi|internet|starlink/i,'📶'],[/cervej|chopeira/i,'🍺'],[/\bsom\b|r[aá]dio|multim/i,'🎵'],[/engate|reboque/i,'🔗'],[/tanque|caixa d/i,'💧'],[/churrasq/i,'🍖']];
+  function icone(o){ for (var i = 0; i < ICONES.length; i++) if (ICONES[i][0].test(o)) return ICONES[i][1]; return ''; }
   function marcaHtml(v){
     if (!v.marca) return '';
     return '<div class="marca-mh">' + (v.marcaLogo ? '<img src="' + esc(v.marcaLogo) + '" alt="' + esc(v.marca) + '" loading="lazy">' : '<span>' + esc(v.marca) + '</span>') + '</div>';
   }
   function opcResumo(v){
-    var o = v.opcionais || []; if (!o.length) return '';
+    var o = (v.opcionais || []).filter(icone); if (!o.length) return '';
     return '<div class="opc-mini" title="Itens">' + o.slice(0, 6).map(function(x){ return '<span title="' + esc(x) + '">' + icone(x) + '</span>'; }).join('') + (o.length > 6 ? '<span class="mais">+' + (o.length - 6) + '</span>' : '') + '</div>';
   }
   function opcLista(v){
     var o = v.opcionais || []; if (!o.length) return '';
-    return '<h4 class="opc-tit">Itens deste motorhome</h4><ul class="opc-lista">' + o.map(function(x){ return '<li><span aria-hidden="true">' + icone(x) + '</span>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    return '<h4 class="opc-tit">Itens deste motorhome (' + o.length + ')</h4><ul class="opc-lista">' + o.map(function(x){ return '<li><span aria-hidden="true">' + (icone(x) || '•') + '</span>' + esc(x) + '</li>'; }).join('') + '</ul>';
   }
 
   function card(v){
