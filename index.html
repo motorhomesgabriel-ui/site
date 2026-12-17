@@ -202,24 +202,42 @@ dialog.ligar .btn{width:100%}
 .card .foto{cursor:pointer;border:0;padding:0;width:100%;display:block}
 .card .qtd{position:absolute;right:14px;bottom:14px;background:rgba(21,24,27,.78);color:#fff;font-weight:700;padding:6px 14px;border-radius:999px;font-size:.85rem}
 .cat-tag{display:inline-block;color:var(--serra);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-dialog.galeria{border:0;padding:0;width:min(1100px,100vw);max-height:100vh;border-radius:20px;background:var(--off);color:var(--carvao)}
+dialog.galeria{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0;background:var(--off);color:var(--carvao)}
+dialog.galeria[open]{display:flex;flex-direction:column}
 dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
-.gal-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;background:#fff;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:3}
-.gal-topo h3{margin:0}
-.gal-corpo{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;padding:22px}
-.palco{position:relative;background:#15181B;border-radius:16px;overflow:hidden;aspect-ratio:4/3}
-.palco img{width:100%;height:100%;object-fit:contain}
-.palco iframe{width:100%;height:100%;border:0}
-.seta{position:absolute;top:50%;transform:translateY(-50%);width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--petroleo);font-size:1.8rem;font-weight:700;cursor:pointer}
-.seta.esq{left:12px}.seta.dir{right:12px}
-.contador{position:absolute;left:12px;bottom:12px;background:rgba(21,24,27,.78);color:#fff;padding:4px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
-.miniaturas{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px}
-.miniaturas button{flex:none;width:96px;height:72px;border-radius:10px;overflow:hidden;border:3px solid transparent;padding:0;cursor:pointer;background:#ddd}
-.miniaturas button[aria-current=true]{border-color:var(--dourado)}
-.miniaturas img{width:100%;height:100%;object-fit:cover}
-.miniaturas .mv{background:#15181B;color:#fff;font-weight:700}
+.gal-topo{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;background:#fff;border-bottom:1px solid var(--linha);z-index:3}
+.gal-topo h3{margin:0;font-size:clamp(1.15rem,2.4vw,1.6rem)}
+.gal-corpo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);gap:0}
+.gal-esq{display:flex;flex-direction:column;gap:14px;padding:20px;min-height:0}
+.palco{position:relative;flex:1;min-height:260px;background:#15181B;border-radius:16px;overflow:hidden;cursor:zoom-in;border:0;padding:0;width:100%}
+.palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.palco .lupa{position:absolute;right:12px;bottom:12px;background:rgba(21,24,27,.78);color:#fff;padding:6px 14px;border-radius:999px;font-size:.9rem;font-weight:700}
+.bt-fotos{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.bt-fotos button{min-height:64px;border-radius:14px;border:2px solid var(--petroleo);background:#fff;color:var(--petroleo);font:inherit;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 14px;text-align:left}
+.bt-fotos .bi{font-size:1.6rem;line-height:1}
+.bt-fotos b{display:block;white-space:nowrap}
+.bt-fotos button:hover{background:var(--petroleo);color:#fff}
+.bt-fotos button[disabled]{opacity:.45;cursor:default;background:#fff;color:var(--petroleo)}
+.bt-fotos small{display:block;font-size:.85rem;opacity:.8}
+.bt-fotos button:hover small{opacity:1}
+.gal-info{overflow-y:auto;padding:22px 24px 30px;background:#fff;border-left:1px solid var(--linha)}
 .gal-info .fichas{font-size:1rem}
 .gal-info .acoes{display:grid;gap:10px}
+dialog.foco{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#0d1114;color:#fff}
+dialog.foco[open]{display:flex;flex-direction:column}
+dialog.foco::backdrop{background:#0d1114}
+.foco-topo{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 22px}
+.foco-topo h4{margin:0;font-size:1.1rem;font-weight:700}
+.foco-x{width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#15181B;font-size:1.7rem;font-weight:700;cursor:pointer;line-height:1}
+.foco-palco{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.foco-palco img{max-width:100%;max-height:100%;object-fit:contain;user-select:none}
+.foco-palco iframe{width:min(100%,1200px);aspect-ratio:16/9;max-height:100%;border:0}
+.foco .seta{position:absolute;top:50%;transform:translateY(-50%);width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--petroleo);font-size:1.8rem;font-weight:700;cursor:pointer}
+.foco .seta.esq{left:14px}.foco .seta.dir{right:14px}
+.foco-min{flex:none;display:flex;gap:8px;overflow-x:auto;padding:10px 16px 16px;justify-content:center}
+.foco-min button{flex:none;width:84px;height:62px;border-radius:8px;overflow:hidden;border:3px solid transparent;padding:0;cursor:pointer;background:#333;opacity:.7}
+.foco-min button[aria-current=true]{border-color:var(--dourado);opacity:1}
+.foco-min img{width:100%;height:100%;object-fit:cover}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .checks label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:2px solid #C9C4B5;border-radius:12px;font-weight:400;color:var(--carvao);cursor:pointer;margin:0}
 .checks input{width:24px;height:24px;min-height:0;accent-color:var(--petroleo);flex:none}
@@ -234,12 +252,21 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
 .opc-mini span{width:38px;height:38px;border-radius:10px;background:var(--off);display:grid;place-items:center;font-size:1.15rem;border:1px solid var(--linha)}
 .opc-mini .mais{font-size:.85rem;font-weight:700;color:var(--petroleo);width:auto;padding:0 10px}
 .opc-tit{font-family:inherit;font-size:1.05rem;color:var(--petroleo);margin:4px 0 8px}
-.opc-lista{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opc-lista{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.opc-lista li{min-width:0;overflow-wrap:anywhere}
 .opc-lista li{display:flex;gap:10px;align-items:center;background:var(--off);border-radius:10px;padding:8px 10px;font-size:.95rem}
 .opc-lista li span{font-size:1.2rem;width:1.5em;text-align:center;flex:none}
 @media (max-width:960px){
-  .gal-corpo{grid-template-columns:1fr}
+  dialog.galeria[open]{display:block;overflow-y:auto}
+  .gal-topo{position:sticky;top:0}
+  .gal-corpo{display:block}
+  .gal-esq{padding:14px}
+  .palco{flex:none;aspect-ratio:4/3;min-height:0}
+  .gal-info{border-left:0;overflow:visible;padding:8px 16px 30px}
+  .foco .seta{width:48px;height:48px;font-size:1.5rem}
+  .foco-min button{width:64px;height:48px}
 }
+@media (max-width:560px){.bt-fotos{grid-template-columns:1fr}.bt-fotos button{justify-content:flex-start;padding:8px 18px}}
 @media (max-width:960px){
   .hero .wrap,.vender .wrap,.contato .wrap{grid-template-columns:1fr}
   .faixa .wrap{grid-template-columns:1fr}
@@ -462,9 +489,15 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
 <dialog class="galeria" id="galeria" aria-labelledby="galTitulo">
   <div class="gal-topo"><h3 id="galTitulo"></h3><button class="btn btn-cont" id="galFechar" type="button" style="min-height:52px;padding:8px 20px">Fechar ✕</button></div>
   <div class="gal-corpo">
-    <div><div class="palco" id="palco"></div><div class="miniaturas" id="miniaturas"></div></div>
+    <div class="gal-esq"><button type="button" class="palco" id="palco" data-foco="ext" aria-label="Ver fotos em tela inteira"></button><div class="bt-fotos" id="btFotos"></div></div>
     <div class="gal-info" id="galInfo"></div>
   </div>
+</dialog>
+
+<dialog class="foco" id="foco" aria-labelledby="focoTit">
+  <div class="foco-topo"><h4 id="focoTit"></h4><button type="button" class="foco-x" id="focoX" aria-label="Fechar fotos">✕</button></div>
+  <div class="foco-palco" id="focoPalco"></div>
+  <div class="foco-min" id="focoMin"></div>
 </dialog>
 
 <dialog class="ligar" id="dlgLigar" aria-labelledby="ligTit">
@@ -603,48 +636,72 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
     box.innerHTML = resto.map(card).join('');
   }
 
-  // Galeria
-  var G = { v: null, i: 0, itens: [] };
-  function mostrar(i){
-    var it = G.itens; if (!it.length) return;
-    G.i = (i + it.length) % it.length;
-    var x = it[G.i], p = $('#palco');
-    p.innerHTML = (x.tipo === 'video'
-      ? '<iframe src="https://www.youtube-nocookie.com/embed/' + x.id + '?rel=0" title="Vídeo do motorhome" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>'
-      : (x.url ? '<img src="' + esc(x.url) + '" alt="Foto ' + (G.i + 1) + ' de ' + it.length + '">' : desenho)) +
-      (it.length > 1 ? '<button class="seta esq" type="button" aria-label="Foto anterior" data-pass="-1">‹</button><button class="seta dir" type="button" aria-label="Próxima foto" data-pass="1">›</button><span class="contador">' + (G.i + 1) + ' de ' + it.length + '</span>' : '');
-    [].forEach.call(document.querySelectorAll('#miniaturas button'), function(b, k){ b.setAttribute('aria-current', k === G.i); });
-  }
+  // Galeria (tela inteira) + fotos externas / internas
+  var G = { v: null, grupos: {}, g: 'ext', i: 0 };
+  var NOMES_G = { ext: 'Fotos externas', int: 'Fotos internas', video: 'Vídeo' };
+  function itensFotos(lista){ return (lista || []).map(function(f){ return { url: fotoUrl(f, 1800), mini: fotoUrl(f, 200) }; }).filter(function(x){ return x.url; }); }
+  function btF(g, ic, nome, q){ return '<button type="button" data-foco="' + g + '"' + (q ? '' : ' disabled') + '><span class="bi" aria-hidden="true">' + ic + '</span><span><b>' + nome + '</b><small>' + (q ? q + (q === 1 ? ' foto' : ' fotos') : 'em breve') + '</small></span></button>'; }
   function abrir(id, semHash){
     var v = LISTA.filter(function(x){ return String(x.id) === String(id); })[0]; if (!v) return;
     G.v = v;
-    G.itens = (v.fotos || []).map(function(f){ return { tipo: 'foto', url: fotoUrl(f, 1600), mini: fotoUrl(f, 200) }; }).filter(function(x){ return x.url; });
-    var y = ytId(v.video); if (y) G.itens.push({ tipo: 'video', id: y });
-    if (!G.itens.length) G.itens = [{ tipo: 'foto', url: '' }];
+    G.grupos = { ext: itensFotos(v.fotos), int: itensFotos(v.fotosInternas) };
+    var y = ytId(v.video); G.grupos.video = y ? [{ video: y }] : [];
     $('#galTitulo').textContent = nomeV(v);
-    $('#miniaturas').innerHTML = G.itens.length > 1 ? G.itens.map(function(x, k){
-      return x.tipo === 'video' ? '<button type="button" class="mv" data-ir="' + k + '" aria-label="Ver vídeo">▶ Vídeo</button>' : '<button type="button" data-ir="' + k + '" aria-label="Ver foto ' + (k + 1) + '"><img src="' + esc(x.mini) + '" alt="" loading="lazy"></button>';
-    }).join('') : '';
+    var capa = G.grupos.ext[0] || G.grupos.int[0];
+    $('#palco').innerHTML = capa ? '<img src="' + esc(capa.url) + '" alt="Foto de destaque do ' + esc(nomeV(v)) + '"><span class="lupa">🔍 Toque para ampliar</span>' : desenho;
+    $('#palco').setAttribute('data-foco', G.grupos.ext.length ? 'ext' : 'int');
+    var n = function(g){ return G.grupos[g].length; };
+    $('#btFotos').innerHTML =
+      btF('ext', '📷', 'Fotos externas', n('ext')) + btF('int', '🛋️', 'Fotos internas', n('int')) +
+      (n('video') ? '<button type="button" data-foco="video"><span class="bi" aria-hidden="true">▶</span><span><b>Vídeo</b><small>assistir</small></span></button>' : '');
     $('#galInfo').innerHTML = marcaHtml(v) + (v.situacao === 'Reservado' ? '<p><b>Este motorhome está reservado.</b> Fale com a gente sobre opções parecidas.</p>' : '') +
       fichas(v) + opcLista(v) + (v.descricao ? '<p>' + esc(v.descricao).replace(/\n/g, '<br>') + '</p>' : '') +
       '<div class="preco">' + brl(v.preco) + '</div><div class="acoes"><a class="btn btn-zap" target="_blank" rel="noopener" href="' + esc(zap(msgZap(v))) + '">Conversar no WhatsApp</a>' +
       '<button class="btn btn-pri" type="button" data-ligar="' + esc(nomeV(v) + ' ' + (v.ano || '') + ' (' + v.id + ')') + '">Desejo receber uma ligação</button></div>';
-    mostrar(0);
     var dlg = $('#galeria'); if (!dlg.open) dlg.showModal();
+    $('#galInfo').scrollTop = 0; dlg.scrollTop = 0;
     if (!semHash) try { history.replaceState(null, '', '#mh-' + v.id); } catch(e){}
   }
-  function fechar(){ var dlg = $('#galeria'); if (dlg.open) dlg.close(); }
-  $('#galeria').addEventListener('close', function(){ $('#palco').innerHTML = ''; try { if (/^#mh-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch(e){} });
+  function verFoco(i){
+    var it = G.grupos[G.g] || []; if (!it.length) return;
+    G.i = (i + it.length) % it.length;
+    var x = it[G.i];
+    $('#focoTit').textContent = NOMES_G[G.g] + (it.length > 1 ? ' · ' + (G.i + 1) + ' de ' + it.length : '');
+    $('#focoPalco').innerHTML = (x.video
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/' + x.video + '?rel=0&autoplay=1" title="Vídeo do motorhome" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+      : '<img src="' + esc(x.url) + '" alt="' + NOMES_G[G.g] + ', foto ' + (G.i + 1) + ' de ' + it.length + '">') +
+      (it.length > 1 ? '<button class="seta esq" type="button" aria-label="Foto anterior" data-pass="-1">‹</button><button class="seta dir" type="button" aria-label="Próxima foto" data-pass="1">›</button>' : '');
+    [].forEach.call(document.querySelectorAll('#focoMin button'), function(b, k){ b.setAttribute('aria-current', k === G.i); if (k === G.i && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+  }
+  function abrirFoco(g, i){
+    if (!G.grupos[g] || !G.grupos[g].length) return;
+    G.g = g; var it = G.grupos[g];
+    $('#focoMin').innerHTML = it.length > 1 ? it.map(function(x, k){ return '<button type="button" data-ir="' + k + '" aria-label="Foto ' + (k + 1) + '"><img src="' + esc(x.mini) + '" alt="" loading="lazy"></button>'; }).join('') : '';
+    var d = $('#foco'); if (!d.open) d.showModal();
+    verFoco(i || 0);
+  }
+  function fecharFoco(){ var d = $('#foco'); if (d.open) d.close(); }
+  function fechar(){ fecharFoco(); var dlg = $('#galeria'); if (dlg.open) dlg.close(); }
+  $('#foco').addEventListener('close', function(){ $('#focoPalco').innerHTML = ''; });
+  $('#galeria').addEventListener('close', function(){ try { if (/^#mh-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch(e){} });
   $('#galFechar').onclick = fechar;
+  $('#focoX').onclick = fecharFoco;
   $('#galeria').addEventListener('click', function(e){
-    if (e.target === this) return fechar();
-    var p = e.target.closest('[data-pass]'); if (p) return mostrar(G.i + Number(p.getAttribute('data-pass')));
-    var r = e.target.closest('[data-ir]'); if (r) return mostrar(Number(r.getAttribute('data-ir')));
+    var f = e.target.closest('[data-foco]'); if (f && !f.disabled) return abrirFoco(f.getAttribute('data-foco'), 0);
   });
+  $('#foco').addEventListener('click', function(e){
+    var p = e.target.closest('[data-pass]'); if (p) return verFoco(G.i + Number(p.getAttribute('data-pass')));
+    var r = e.target.closest('[data-ir]'); if (r) return verFoco(Number(r.getAttribute('data-ir')));
+    if (e.target === $('#focoPalco')) fecharFoco();
+  });
+  (function(){ var x0 = null;
+    $('#focoPalco').addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, { passive: true });
+    $('#focoPalco').addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) verFoco(G.i + (dx < 0 ? 1 : -1)); });
+  })();
   document.addEventListener('keydown', function(e){
-    if (!$('#galeria').open) return;
-    if (e.key === 'ArrowRight') mostrar(G.i + 1);
-    if (e.key === 'ArrowLeft') mostrar(G.i - 1);
+    if (!$('#foco').open) return;
+    if (e.key === 'ArrowRight') verFoco(G.i + 1);
+    if (e.key === 'ArrowLeft') verFoco(G.i - 1);
   });
 
   document.addEventListener('click', function(e){
