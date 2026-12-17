@@ -539,7 +539,7 @@ dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
   function fichas(v){
     var p = function(n){ return n ? n + (Number(n) === 1 ? ' pessoa' : ' pessoas') : ''; };
     return '<ul class="fichas">' +
-      ficha('viaja', 'Viaja', p(v.assentos)) + ficha('dorme', 'Dorme', p(v.leitos)) +
+      ficha('viaja', 'Viaja', p(v.assentos) || 'Consulte') + ficha('dorme', 'Dorme', p(v.leitos) || 'Consulte') +
       ficha('ano', 'Ano', v.ano) + ficha('km', 'Km', v.km !== '' && v.km != null ? num(v.km) + ' km' : '') +
       ficha('tam', 'Tamanho', v.comprimento ? String(v.comprimento).replace('.', ',') + ' m' : '') +
       ficha('comb', 'Combustível', v.combustivel) + ficha('cambio', 'Câmbio', v.cambio) + '</ul>';
