@@ -167,6 +167,7 @@ a{color:var(--petroleo)}
 .pontos{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:10px}
 .pontos i{width:34px;height:3px;background:rgba(255,255,255,.35);transition:background .4s}
 .pontos i.ativo{background:var(--dourado-cl)}
+@media (prefers-reduced-motion: reduce){.slides img{transform:none!important;transition:opacity 1.2s ease}}
 
 /* Vender e contato */
 .claro{background:var(--off)}
@@ -545,7 +546,7 @@ dialog.ligar .form{box-shadow:none}
   // Fotos de Gramado no fundo do Quem somos: troca a cada 5 segundos
   (function(){
     var fs = document.querySelectorAll('.slides img'), ps = document.querySelectorAll('.pontos i'), k = 0;
-    if (fs.length < 2 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    if (fs.length < 2) return;
     setInterval(function(){ fs[k].classList.remove('ativo'); ps[k].classList.remove('ativo'); k = (k + 1) % fs.length; fs[k].classList.add('ativo'); ps[k].classList.add('ativo'); }, 5000);
   })();
 
