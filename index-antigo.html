@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gabriel Motorhomes · Compra e venda de motorhomes</title>
+<meta name="description" content="Motorhomes novos e seminovos em Gramado, na Serra Gaúcha, com atendimento próximo, sem pressa e sem complicação.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 565' role='img' aria-label='Gabriel Motorhomes'%3E%3Cdefs%3E%3CclipPath id='gmc'%3E%3Ccircle cx='275' cy='283' r='168'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M443.5 141.6 A220 220 0 1 0 495 283' fill='none' stroke='%2317414F' stroke-width='56'/%3E%3Crect x='258' y='248' width='267' height='57' fill='%2317414F'/%3E%3Cg clip-path='url(%23gmc)'%3E%3Cpath d='M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z' fill='%234C8B63'/%3E%3Cpath d='M218 442 L285 362 L348 438 L348 520 L218 520Z' fill='%237FB08F'/%3E%3C/g%3E%3Ccircle cx='191' cy='183' r='33' fill='%23C4A35A'/%3E%3Cpath d='M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z' fill='%234C8B63'/%3E%3Crect x='258' y='212' width='165' height='6' fill='%23C4A35A'/%3E%3Crect x='276' y='172' width='28' height='23' rx='3' fill='%23F3F1EA'/%3E%3Crect x='313' y='172' width='28' height='23' rx='3' fill='%23F3F1EA'/%3E%3Crect x='350' y='172' width='18' height='38' rx='3' fill='%23F3F1EA'/%3E%3Cpath d='M380 167 H393 L405 192 H380Z' fill='%23F3F1EA'/%3E%3Ccircle cx='295' cy='232' r='17' fill='%2317414F' stroke='%23F3F1EA' stroke-width='4'/%3E%3Ccircle cx='295' cy='232' r='5' fill='%234C8B63'/%3E%3Ccircle cx='390' cy='232' r='17' fill='%2317414F' stroke='%23F3F1EA' stroke-width='4'/%3E%3Ccircle cx='390' cy='232' r='5' fill='%234C8B63'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{
+  --petroleo:#17414F; --serra:#4C8B63; --claro:#7FB08F; --dourado:#C4A35A;
+  --off:#F3F1EA; --carvao:#15181B; --branco:#FFFFFF; --linha:#D9D5C8;
+  --fs:20px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);scroll-behavior:smooth}
+body{margin:0;font-family:'Atkinson Hyperlegible',Verdana,sans-serif;color:var(--carvao);background:var(--off);line-height:1.6}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;color:var(--petroleo);line-height:1.2;margin:0 0 .5em}
+h1{font-size:2.6rem} h2{font-size:2rem} h3{font-size:1.3rem}
+p{margin:0 0 1em}
+a{color:var(--petroleo)}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:4px solid var(--dourado);outline-offset:3px}
+.pular{position:absolute;left:-999px;top:0;background:var(--petroleo);color:#fff;padding:12px 20px;z-index:99}
+.pular:focus{left:12px}
+
+/* Barra de acessibilidade */
+.acess{background:var(--petroleo);color:#fff;font-size:.85rem}
+.acess .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;flex-wrap:wrap}
+.acess a{color:#fff;text-decoration:none;font-weight:700}
+.letra{display:flex;align-items:center;gap:8px}
+.letra button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:8px;min-width:48px;min-height:40px;font:inherit;font-weight:700;cursor:pointer}
+.letra button:hover{background:rgba(255,255,255,.15)}
+
+/* Topo */
+header.topo{background:var(--off);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:20}
+header.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:96px}
+.logo .marca{--marca:68px}
+nav.menu{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+nav.menu a{text-decoration:none;font-weight:700;padding:10px 12px;white-space:nowrap;border-radius:10px;color:var(--petroleo)}
+nav.menu a:hover{background:#E6E2D6}
+header .abrir-menu{display:none}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:14px 28px;border-radius:14px;font:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;cursor:pointer;border:3px solid transparent;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-pri{background:var(--petroleo);color:#fff}
+.btn-pri:hover{background:#0F313C}
+.btn-verde{background:var(--serra);color:#fff}
+.btn-verde:hover{background:#3D7552}
+.btn-cont{background:transparent;border-color:var(--petroleo);color:var(--petroleo)}
+.btn-cont:hover{background:#E6E2D6}
+.btn-zap{background:#1F7A4D;color:#fff}
+.btn-zap:hover{background:#17623D}
+.btn svg{width:26px;height:26px;flex:none}
+
+/* Hero */
+.hero{padding:64px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.selo{display:inline-block;background:#E6F0E9;color:#2F6B47;font-weight:700;padding:6px 16px;border-radius:999px;margin-bottom:16px;font-size:.9rem}
+.hero p.lead{font-size:1.2rem;max-width:34em}
+.hero .acoes{display:flex;gap:16px;flex-wrap:wrap;margin-top:28px}
+.cena{background:var(--petroleo);border-radius:28px;overflow:hidden;aspect-ratio:5/4;margin:0;position:relative}
+.cena img{width:100%;height:100%;object-fit:cover;display:block}
+.cena figcaption,.mosaico figcaption{position:absolute;left:14px;bottom:14px;background:rgba(13,43,58,.78);color:#fff;font-size:.85rem;font-weight:700;padding:5px 12px;border-radius:999px}
+.cena svg{width:100%;height:100%;display:block}
+
+/* Faixa de confiança */
+.faixa{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.faixa .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:36px;padding-bottom:36px}
+.faixa .item{display:flex;gap:16px;align-items:flex-start}
+.ic{flex:none;width:56px;height:56px;border-radius:14px;background:var(--off);display:grid;place-items:center;color:var(--serra)}
+.ic svg{width:30px;height:30px}
+.faixa strong{display:block;font-size:1.1rem;color:var(--petroleo)}
+
+section.bloco{padding:80px 0}
+.titulo-sec{max-width:760px;margin-bottom:40px}
+.titulo-sec p{font-size:1.1rem}
+
+/* Estoque */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .foto{aspect-ratio:16/10;background:#E6E2D6;position:relative}
+.card .foto img{width:100%;height:100%;object-fit:cover}
+.card .etq{position:absolute;top:14px;left:14px;background:var(--dourado);color:var(--carvao);font-weight:700;padding:4px 14px;border-radius:999px;font-size:.85rem}
+.card .etq.res{background:#fff;color:var(--petroleo);border:2px solid var(--petroleo)}
+.card .corpo{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.3rem}
+.fichas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 16px;padding:0;list-style:none;font-size:.95rem}
+.fichas li{display:flex;align-items:center;gap:10px;background:var(--off);border:1px solid var(--linha);border-radius:12px;padding:10px 12px;min-width:0}
+.fichas svg{width:30px;height:30px;flex:none;color:var(--petroleo)}
+.fichas svg .cinto{stroke:var(--dourado);stroke-width:2}
+.fichas span{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.fichas small{font-size:.74rem;color:#5b6b70;text-transform:uppercase;letter-spacing:.02em;font-weight:700}
+.fichas b{color:var(--petroleo);font-size:1rem;white-space:nowrap}
+@media (max-width:420px){.fichas li{gap:6px;padding:8px 6px}.fichas svg{width:24px;height:24px}.fichas small{font-size:.66rem;letter-spacing:0}.fichas b{font-size:.95rem}}
+.preco{font-size:1.6rem;font-weight:700;color:var(--petroleo);margin:auto 0 16px}
+.card .acoes{display:grid;gap:10px}
+.vazio{background:#fff;border:2px dashed var(--linha);border-radius:20px;padding:40px;text-align:center}
+.carregando{padding:40px;text-align:center;font-size:1.1rem}
+
+/* Passos */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:p;list-style:none;padding:0;margin:0}
+.passos li{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:28px 24px}
+.passos li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--petroleo);color:#fff;font-weight:700;font-size:1.4rem;margin-bottom:16px}
+.passos strong{display:block;font-size:1.15rem;color:var(--petroleo);margin-bottom:6px}
+
+/* Vender */
+.vender{background:var(--petroleo);color:#fff}
+.vender h2,.vender h3{color:#fff}
+.vender .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.vender ul{padding-left:0;list-style:none}
+.vender ul li{padding-left:40px;position:relative;margin-bottom:14px;font-size:1.05rem}
+.vender ul li::before{content:"✓";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--dourado);color:var(--carvao);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+
+/* Formulários */
+.form{background:#fff;color:var(--carvao);border-radius:24px;padding:32px;border:1px solid var(--linha)}
+.form h3{color:var(--petroleo)}
+.campo{margin-bottom:18px}
+.campo label{display:block;font-weight:700;margin-bottom:6px;color:var(--petroleo)}
+.campo .dica{font-weight:400;color:#555;font-size:.9rem}
+.campo input,.campo select,.campo textarea{width:100%;min-height:58px;padding:12px 16px;font:inherit;border:2px solid #9AA6A9;border-radius:12px;background:#fff;color:var(--carvao)}
+.campo textarea{min-height:120px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--petroleo);outline:3px solid var(--dourado);outline-offset:1px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.form .btn{width:100%}
+.escondido{position:absolute;left:-5000px}
+.aviso{padding:16px 20px;border-radius:12px;margin-top:16px;font-weight:700;display:none}
+.aviso.ok{display:block;background:#E6F2EA;color:#1F5A37;border:2px solid var(--serra)}
+.aviso.erro{display:block;background:#FBEAEA;color:#8A1F1F;border:2px solid #C24848}
+.privado{font-size:.85rem;color:#555;margin-top:12px}
+
+/* Contato */
+.contato .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.canais{display:grid;gap:16px;margin-top:24px}
+.canal{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--carvao)}
+.contato .wrap>*,.vender .wrap>*,.hero .wrap>*{min-width:0}
+.canal{overflow-wrap:anywhere}
+.canal strong{display:block;color:var(--petroleo);font-size:1.1rem}
+
+/* FAQ */
+.faq details{background:#fff;border:1px solid var(--linha);border-radius:16px;margin-bottom:14px}
+.faq summary{cursor:pointer;padding:22px 60px 22px 24px;font-weight:700;font-size:1.1rem;color:var(--petroleo);list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:1.8rem}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 24px 22px;margin:0}
+
+footer{background:var(--carvao);color:#E9E6DC;padding:48px 0 120px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:center}
+footer a{color:#fff}
+.selo-rodape{background:var(--off);border-radius:16px;padding:12px 18px;display:inline-block}
+.selo-rodape .marca{--marca:52px}
+
+/* Botão flutuante */
+.flutuante{position:fixed;right:20px;bottom:20px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25);border-radius:999px;padding:14px 26px}
+
+/* Filtros, galeria */
+.filtro-cat{display:flex;gap:10px;flex-wrap:wrap;margin:-16px 0 28px}
+.sub-sec{font-size:1.35rem;color:var(--petroleo);margin:0 0 18px}
+.destaques{margin-bottom:44px}
+.destaques .card{border:3px solid var(--dourado)}
+.novos{background:#fff;border:1px solid var(--linha);border-radius:24px;padding:36px;max-width:960px;display:grid;grid-template-columns:1fr 190px;gap:28px;align-items:start}
+.novos[hidden]{display:none}
+.novos>div:last-child{grid-column:1;grid-row:1}
+.selo-premio{grid-column:2;grid-row:1;position:relative;width:190px;height:190px;color:#fff;text-align:center;filter:drop-shadow(0 6px 14px rgba(13,43,58,.25))}
+.selo-premio svg{position:absolute;inset:0;width:100%;height:100%}
+.selo-premio .sp-top{position:absolute;left:0;right:0;top:24%;font-size:.7rem;letter-spacing:.2em;color:#E9D49A}
+.selo-premio .sp-num{position:absolute;left:0;right:0;top:33%;font-family:Georgia,serif;font-size:2.5rem;font-weight:700;line-height:1;color:#E9D49A}
+.selo-premio .sp-txt{position:absolute;left:0;right:0;top:57%;font-size:.72rem;font-weight:700;line-height:1.25;text-transform:uppercase;letter-spacing:.05em}
+.novos h3{color:var(--petroleo);font-size:1.5rem;margin-top:0}
+.novos ul{padding-left:0;list-style:none}
+.novos li{padding-left:36px;position:relative;margin-bottom:12px}
+.novos li::before{content:"✓";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--dourado);color:var(--carvao);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.acoes-novos{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.quem{background:#fff;border-top:1px solid var(--linha)}
+.quem .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.quem .wrap>*{min-width:0}
+.mosaico{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mosaico figure{margin:0;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;background:var(--off)}
+.mosaico figure:nth-child(2){margin-top:48px}
+.mosaico img{width:100%;height:100%;object-fit:cover;display:block}
+.serra{position:relative;min-height:520px;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--petroleo)}
+.serra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.serra::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,43,58,.88) 0%,rgba(13,43,58,.6) 45%,rgba(13,43,58,.1) 100%);z-index:1}
+.serra .wrap{position:relative;z-index:2;max-width:1200px;width:100%;padding-top:72px;padding-bottom:72px}
+.serra h2{color:#fff;max-width:560px;font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 14px}
+.serra p{max-width:520px;font-size:1.15rem;margin:0 0 26px;color:#EAF1EE}
+.serra .credito{position:absolute;right:16px;bottom:12px;z-index:2;font-size:.8rem;color:#fff;opacity:.85}
+dialog.ligar{border:0;border-radius:24px;padding:0;max-width:460px;width:calc(100% - 32px)}
+dialog.ligar::backdrop{background:rgba(21,24,27,.6)}
+dialog.ligar .form{margin:0;box-shadow:none}
+dialog.ligar .btn{width:100%}
+@media (max-width:900px){.quem .wrap{grid-template-columns:1fr}.novos{padding:24px;grid-template-columns:1fr}.selo-premio{grid-column:1;grid-row:1;margin:0 auto;width:160px;height:160px}.selo-premio .sp-num{font-size:2.1rem}.selo-premio .sp-txt{font-size:.64rem}.novos>div:last-child{grid-row:2}.serra{min-height:440px}.serra::before{background:rgba(13,43,58,.7)}.mosaico figure:nth-child(2){margin-top:28px}}
+.filtro-cat button{min-height:50px;padding:8px 20px;border-radius:999px;border:2px solid var(--petroleo);background:#fff;color:var(--petroleo);font:inherit;font-weight:700;cursor:pointer}
+.filtro-cat button[aria-pressed=true]{background:var(--petroleo);color:#fff}
+.card .foto{cursor:pointer;border:0;padding:0;width:100%;display:block}
+.card .qtd{position:absolute;right:14px;bottom:14px;background:rgba(21,24,27,.78);color:#fff;font-weight:700;padding:6px 14px;border-radius:999px;font-size:.85rem}
+.cat-tag{display:inline-block;color:var(--serra);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+dialog.galeria{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0;background:var(--off);color:var(--carvao)}
+dialog.galeria[open]{display:flex;flex-direction:column}
+dialog.galeria::backdrop{background:rgba(10,14,16,.82)}
+.gal-topo{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;background:#fff;border-bottom:1px solid var(--linha);z-index:3}
+.gal-topo h3{margin:0;font-size:clamp(1.15rem,2.4vw,1.6rem)}
+.gal-corpo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);gap:0}
+.gal-esq{display:flex;flex-direction:column;gap:14px;padding:20px;min-height:0}
+.palco{position:relative;flex:1;min-height:260px;background:#15181B;border-radius:16px;overflow:hidden;cursor:zoom-in;border:0;padding:0;width:100%}
+.palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.palco .lupa{position:absolute;right:12px;bottom:12px;background:rgba(21,24,27,.78);color:#fff;padding:6px 14px;border-radius:999px;font-size:.9rem;font-weight:700}
+.bt-fotos{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.bt-fotos button{min-height:64px;border-radius:14px;border:2px solid var(--petroleo);background:#fff;color:var(--petroleo);font:inherit;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 14px;text-align:left}
+.bt-fotos .bi{font-size:1.6rem;line-height:1}
+.bt-fotos b{display:block;white-space:nowrap}
+.bt-fotos button:hover{background:var(--petroleo);color:#fff}
+.bt-fotos button[disabled]{opacity:.45;cursor:default;background:#fff;color:var(--petroleo)}
+.bt-fotos small{display:block;font-size:.85rem;opacity:.8}
+.bt-fotos button:hover small{opacity:1}
+.gal-info{overflow-y:auto;padding:22px 24px 30px;background:#fff;border-left:1px solid var(--linha)}
+.gal-info .fichas{font-size:1rem}
+.gal-info .acoes{display:grid;gap:10px}
+dialog.foco{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#0d1114;color:#fff}
+dialog.foco[open]{display:flex;flex-direction:column}
+dialog.foco::backdrop{background:#0d1114}
+.foco-topo{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 22px}
+.foco-topo h4{margin:0;font-size:1.1rem;font-weight:700}
+.foco-x{width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#15181B;font-size:1.7rem;font-weight:700;cursor:pointer;line-height:1}
+.foco-palco{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.foco-palco img{max-width:100%;max-height:100%;object-fit:contain;user-select:none}
+.foco-palco iframe{width:min(100%,1200px);aspect-ratio:16/9;max-height:100%;border:0}
+.foco .seta{position:absolute;top:50%;transform:translateY(-50%);width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--petroleo);font-size:1.8rem;font-weight:700;cursor:pointer}
+.foco .seta.esq{left:14px}.foco .seta.dir{right:14px}
+.foco-min{flex:none;display:flex;gap:8px;overflow-x:auto;padding:10px 16px 16px;justify-content:center}
+.foco-min button{flex:none;width:84px;height:62px;border-radius:8px;overflow:hidden;border:3px solid transparent;padding:0;cursor:pointer;background:#333;opacity:.7}
+.foco-min button[aria-current=true]{border-color:var(--dourado);opacity:1}
+.foco-min img{width:100%;height:100%;object-fit:cover}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checks label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:2px solid #C9C4B5;border-radius:12px;font-weight:400;color:var(--carvao);cursor:pointer;margin:0}
+.checks input{width:24px;height:24px;min-height:0;accent-color:var(--petroleo);flex:none}
+.checks label:has(input:checked){border-color:var(--petroleo);background:#E3EEF1}
+.checks small{color:#555;font-size:.85em}
+.checks{grid-template-columns:repeat(3,1fr)}
+@media (max-width:600px){.checks{grid-template-columns:1fr}}
+.marca-mh{margin-bottom:6px}
+.marca-mh span{display:inline-block;background:var(--petroleo);color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.04em;padding:4px 12px;border-radius:999px}
+.marca-mh img{height:34px;width:auto;max-width:160px;object-fit:contain;display:block}
+.opc-mini{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}
+.opc-mini span{width:38px;height:38px;border-radius:10px;background:var(--off);display:grid;place-items:center;font-size:1.15rem;border:1px solid var(--linha)}
+.opc-mini .mais{font-size:.85rem;font-weight:700;color:var(--petroleo);width:auto;padding:0 10px}
+.opc-tit{font-family:inherit;font-size:1.05rem;color:var(--petroleo);margin:4px 0 8px}
+.opc-lista{margin:0 0 18px;padding-left:1.3em;columns:2 170px;column-gap:28px;font-size:1rem}
+.opc-lista li{break-inside:avoid;padding:3px 0;overflow-wrap:anywhere}
+.opc-lista li::marker{color:var(--dourado)}
+@media (max-width:960px){
+  dialog.galeria[open]{display:block;overflow-y:auto}
+  .gal-topo{position:sticky;top:0}
+  .gal-corpo{display:block}
+  .gal-esq{padding:14px}
+  .palco{flex:none;aspect-ratio:4/3;min-height:0}
+  .gal-info{border-left:0;overflow:visible;padding:8px 16px 30px}
+  .foco .seta{width:48px;height:48px;font-size:1.5rem}
+  .foco-min button{width:64px;height:48px}
+}
+@media (max-width:560px){.bt-fotos{grid-template-columns:1fr}.bt-fotos button{justify-content:flex-start;padding:8px 18px}}
+@media (max-width:960px){
+  .hero .wrap,.vender .wrap,.contato .wrap{grid-template-columns:1fr}
+  .faixa .wrap{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr 1fr}
+  h1{font-size:2.1rem} h2{font-size:1.7rem}
+  nav.menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--off);flex-direction:column;align-items:stretch;padding:12px 24px 24px;border-bottom:1px solid var(--linha)}
+  nav.menu.aberto{display:flex}
+  nav.menu a{padding:16px;font-size:1.1rem;border-bottom:1px solid var(--linha)}
+  header .abrir-menu{display:inline-flex}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .passos,.duas{grid-template-columns:1fr}
+  .grade{grid-template-columns:1fr}
+  .logo .marca{--marca:52px}
+  .hero{padding-top:36px}
+  .hero .acoes .btn{width:100%}
+  .flutuante span{display:none}
+  .flutuante{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.marca{display:inline-flex;align-items:center;gap:.45em;text-decoration:none;color:#17414F;line-height:1}
+.marca svg{height:1em;width:auto;flex:none;font-size:var(--marca,72px)}
+.marca .nm{display:flex;flex-direction:column;font-size:calc(var(--marca,72px)*.5)}
+.marca .nm b{font-family:'Source Serif 4',Georgia,serif;font-weight:700;letter-spacing:-.01em}
+.marca .nm small{font-family:'Atkinson Hyperlegible',Verdana,sans-serif;font-weight:700;font-size:.3em;letter-spacing:.38em;margin-top:.28em;margin-right:-.38em}
+.marca .nm{align-items:center}
+.marca .nm b{position:relative}
+.marca .nm sup{position:absolute;left:100%;top:.2em;margin-left:.08em;font-family:'Atkinson Hyperlegible',Verdana,sans-serif;font-size:.26em;line-height:1}
+.marca .mc{display:flex;flex-direction:column;align-items:center}
+.marca .cid{display:flex;align-items:center;gap:.5em;margin-top:.5em;font-family:'Atkinson Hyperlegible',Verdana,sans-serif;font-weight:700;font-size:.19em;letter-spacing:.3em;padding-left:.3em;white-space:nowrap}
+.marca .cid i{display:block;width:1.6em;height:max(1px,.12em);background:var(--dourado,#C4A35A)}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="acess">
+  <div class="wrap">
+    <a href="#contato" id="telTopo">📞 Ligue: </a>
+    <div class="letra" role="group" aria-label="Tamanho da letra">
+      <span>Tamanho da letra:</span>
+      <button type="button" id="menos" aria-label="Diminuir letra">A−</button>
+      <button type="button" id="mais" aria-label="Aumentar letra">A+</button>
+    </div>
+  </div>
+</div>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Gabriel Motorhomes — início" style="text-decoration:none"><span class="marca"><svg class="sb" viewBox="0 0 560 565" aria-hidden="true"><defs><clipPath id="gmc1"><circle cx="275" cy="283" r="168"/></clipPath></defs><path d="M443.5 141.6 A220 220 0 1 0 495 283" fill="none" stroke="#17414F" stroke-width="56"/><rect x="258" y="248" width="267" height="57" fill="#17414F"/><g clip-path="url(#gmc1)"><path d="M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z" fill="#4C8B63"/><path d="M218 442 L285 362 L348 438 L348 520 L218 520Z" fill="#7FB08F"/></g><circle cx="191" cy="183" r="33" fill="#C4A35A"/><path d="M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z" fill="#4C8B63"/><rect x="258" y="212" width="165" height="6" fill="#C4A35A"/><rect x="276" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="313" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="350" y="172" width="18" height="38" rx="3" fill="#F3F1EA"/><path d="M380 167 H393 L405 192 H380Z" fill="#F3F1EA"/><circle cx="295" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="295" cy="232" r="5" fill="#4C8B63"/><circle cx="390" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="390" cy="232" r="5" fill="#4C8B63"/></svg><span class="nm"><b>Gabriel<sup>®</sup></b><span class="mc"><small>MOTORHOMES</small><span class="cid"><i></i>GRAMADO / RS<i></i></span></span></span></span></a>
+    <button class="btn btn-cont abrir-menu" id="abrirMenu" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <a href="#estoque" data-aba="novos">Motorhomes novos</a>
+      <a href="#estoque" data-aba="semi">Motorhomes seminovos</a>
+      <a href="#vender">Quero vender</a>
+      <a href="#quem-somos">Quem somos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="selo">Novos e seminovos · Gramado / RS</span>
+      <h1>O motorhome certo para a próxima estrada.</h1>
+      <p class="lead">Acordar cada dia em um lugar novo pode ser a sua realidade. A Gabriel Motorhomes ajuda você a realizar esse sonho, com conversa de verdade e calma em cada detalhe.</p>
+      <div class="acoes">
+        <a class="btn btn-pri" href="#estoque" data-aba="novos">Motorhomes novos</a>
+        <a class="btn btn-pri" href="#estoque" data-aba="semi">Motorhomes seminovos</a>
+        <a class="btn btn-cont" href="#vender">Quero vender o meu</a>
+      </div>
+    </div>
+    <figure class="cena foto-hero">
+      <img src="img/gramado-lago-negro.jpg" width="1344" height="756" alt="Motorhome da Gabriel Motorhomes estacionado às margens do Lago Negro, em Gramado" fetchpriority="high">
+      <figcaption>Lago Negro · Gramado / RS</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="faixa">
+  <div class="wrap">
+    <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><strong>Atendimento sem pressa</strong>Por telefone, WhatsApp ou pessoalmente. Você tira todas as dúvidas antes de decidir.</div></div>
+    <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><strong>Possibilidade de visita com hora marcada</strong></div></div>
+    <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div><div><strong>Ajuda com todo o processo de compra</strong></div></div>
+  </div>
+</div>
+
+<section class="bloco" id="estoque">
+  <div class="wrap">
+    <div class="titulo-sec">
+      <h2>Motorhomes novos e seminovos</h2>
+      <p>Gostou de algum? Veja as fotos, pergunte no WhatsApp ou peça para a gente ligar para você.</p>
+    </div>
+    <div class="filtro-cat" role="group" aria-label="Novos ou seminovos">
+      <button type="button" data-aba="novos" aria-pressed="true">Motorhomes novos</button>
+      <button type="button" data-aba="semi" aria-pressed="false">Motorhomes seminovos</button>
+    </div>
+    <div id="abaSemi" hidden>
+      <div id="destaques" hidden><h3 class="sub-sec">Destaques</h3><div id="listaDestaques" class="grade destaques"></div></div>
+      <h3 class="sub-sec" id="titTodos" hidden>Todos os seminovos, do menor para o maior valor</h3>
+      <div id="listaEstoque" class="grade" aria-live="polite"><div class="carregando">Carregando os motorhomes…</div></div>
+    </div>
+    <div id="abaNovos" class="novos">
+      <div class="selo-premio" role="img" aria-label="Mais de 250 motorhomes vendidos">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><polygon fill="#C4A35A" points="60.0,1.0 66.9,7.5 75.3,3.0 80.3,11.0 89.5,8.9 92.3,18.0 101.7,18.3 102.0,27.7 111.1,30.5 109.0,39.7 117.0,44.7 112.5,53.1 119.0,60.0 112.5,66.9 117.0,75.3 109.0,80.3 111.1,89.5 102.0,92.3 101.7,101.7 92.3,102.0 89.5,111.1 80.3,109.0 75.3,117.0 66.9,112.5 60.0,119.0 53.1,112.5 44.7,117.0 39.7,109.0 30.5,111.1 27.7,102.0 18.3,101.7 18.0,92.3 8.9,89.5 11.0,80.3 3.0,75.3 7.5,66.9 1.0,60.0 7.5,53.1 3.0,44.7 11.0,39.7 8.9,30.5 18.0,27.7 18.3,18.3 27.7,18.0 30.5,8.9 39.7,11.0 44.7,3.0 53.1,7.5"/><circle cx="60" cy="60" r="49" fill="#17414F"/><circle cx="60" cy="60" r="44" fill="none" stroke="#C4A35A" stroke-width="1.2" stroke-dasharray="2 2.5"/><path d="M30 72 Q60 84 90 72" fill="none" stroke="none"/></svg>
+        <span class="sp-top">★ ★ ★</span><span class="sp-num">+250</span><span class="sp-txt">motorhomes<br>vendidos</span>
+      </div>
+      <div>
+        <h3>Quer um motorhome novo? A gente ajuda em todo o caminho.</h3>
+        <p>Trabalhamos com diversas marcas, nos diferentes tamanhos e tipos de motorhome. Com anos de experiência no mercado e <b>mais de 250 motorhomes vendidos</b>, o Gabriel acompanha você em toda a compra do seu motorhome novo, como uma consultoria, em parceria com empresas do ramo:</p>
+        <ul>
+          <li><b>Escolha da marca</b>, conforme o seu jeito de viajar</li>
+          <li><b>Escolha do modelo e do tamanho</b> certos para você e sua família</li>
+          <li><b>Escolha dos opcionais</b> que fazem diferença na estrada</li>
+          <li><b>Acompanhamento</b> da negociação até a entrega</li>
+        </ul>
+        <div class="acoes-novos"><button class="btn btn-pri" type="button" data-ligar="Motorhome novo (consultoria)">Desejo receber uma ligação</button><a class="btn btn-zap" id="zapNovos" target="_blank" rel="noopener" href="#">Falar no WhatsApp</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="serra" aria-labelledby="serraTit">
+  <img src="img/cascata-do-caracol.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 id="serraTit">Da Serra Gaúcha para a sua próxima estrada</h2>
+    <p>Estamos em Gramado, no coração da Serra. Venha conhecer os motorhomes de perto e aproveite o passeio.</p>
+    <a class="btn btn-verde" href="#contato">Agendar uma visita</a>
+  </div>
+  <span class="credito">Cascata do Caracol · Serra Gaúcha</span>
+</section>
+
+<section class="bloco vender" id="vender">
+  <div class="wrap">
+    <div>
+      <h2>Quer vender o seu motorhome?</h2>
+      <p style="font-size:1.1rem">Deixe seu nome e telefone. O Gabriel liga para você, conversa sobre o seu motorhome e explica como funciona.</p>
+      <ul>
+        <li>Conversa sem compromisso</li>
+        <li>Quer vender para trocar por outro? Também ajudamos</li>
+        <li>Anúncio com boas fotos e descrição completa</li>
+      </ul>
+    </div>
+    <form class="form" id="formVender" novalidate>
+      <h3>Quero vender meu motorhome</h3>
+      <input type="hidden" name="tipo" value="Quer vender">
+      <div class="escondido" aria-hidden="true"><label>Não preencha<input name="site_extra" tabindex="-1" autocomplete="off"></label></div>
+      <div class="campo"><label for="v_nome">Seu nome</label><input id="v_nome" name="nome" autocomplete="name" required></div>
+      <div class="duas">
+        <div class="campo"><label for="v_tel">Telefone / WhatsApp</label><input id="v_tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(54) 99999-9999"></div>
+        <div class="campo"><label for="v_cid">Cidade</label><input id="v_cid" name="cidade" autocomplete="address-level2"></div>
+      </div>
+      <p style="margin:0 0 16px">Em breve entraremos em contato para mais detalhes.</p>
+      <button class="btn btn-verde" type="submit">Enviar</button>
+      <div class="aviso" role="status"></div>
+      <p class="privado">Usamos seus dados só para falar com você sobre o seu pedido.</p>
+    </form>
+  </div>
+</section>
+
+<section class="bloco quem" id="quem-somos">
+  <div class="wrap">
+    <div>
+      <h2>Quem somos</h2>
+      <p style="font-size:1.1rem">A Gabriel Motorhomes nasceu em <b>Gramado, na Serra Gaúcha</b>, para ajudar quem quer comprar, vender ou trocar o seu motorhome com tranquilidade.</p>
+      <p>Por trás da marca está a experiência do Gabriel: são anos de estrada no mercado de motorhomes e <b>mais de 250 unidades vendidas</b>. Além dos seminovos, ele também ajuda você a comprar o seu <b>motorhome novo</b>, em parceria com empresas do ramo, da escolha do modelo até a entrega.</p>
+      <p>Aqui o atendimento é feito por gente: conversamos por telefone, por chamada de vídeo ou pessoalmente, entendemos o que você procura e mostramos as opções com calma. Os motorhomes seminovos podem estar no nosso pátio ou com o proprietário, rodando pela estrada. A gente explica cada caso e aproxima quem quer vender de quem quer comprar.</p>
+      <a class="btn btn-pri" href="#contato">Fale com a gente</a>
+    </div>
+    <div class="mosaico">
+      <figure><img src="img/igreja-sao-pedro.jpg" width="1100" height="1650" alt="Igreja São Pedro iluminada à noite, no centro de Gramado" loading="lazy"><figcaption>Igreja São Pedro</figcaption></figure>
+      <figure><img src="img/gramado-centro.jpg" width="1100" height="1423" alt="Prédio em estilo enxaimel com jardim de hortênsias no centro de Gramado" loading="lazy"><figcaption>Centro de Gramado</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloco contato" id="contato" style="background:#fff;border-top:1px solid var(--linha)">
+  <div class="wrap">
+    <div>
+      <h2>Fale com a gente</h2>
+      <p style="font-size:1.1rem">Prefere conversar? Escolha o jeito mais fácil para você.</p>
+      <div class="canais">
+        <a class="canal" id="cZap" href="#" target="_blank" rel="noopener"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></div><div><strong>WhatsApp</strong><span id="cZapTxt"></span></div></a>
+        <a class="canal" id="cTel" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><strong>Telefone</strong><span id="cTelTxt"></span></div></a>
+        <a class="canal" id="cMail" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></div><div><strong>E-mail</strong><span id="cMailTxt"></span></div></a>
+      </div>
+    </div>
+    <form class="form" id="formComprar" novalidate>
+      <h3>Quero receber uma ligação</h3>
+      <div class="escondido" aria-hidden="true"><label>Não preencha<input name="site_extra" tabindex="-1" autocomplete="off"></label></div>
+      <div class="campo"><label for="c_nome">Seu nome</label><input id="c_nome" name="nome" autocomplete="name" required></div>
+      <div class="duas">
+        <div class="campo"><label for="c_tel">Telefone / WhatsApp</label><input id="c_tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(54) 99999-9999"></div>
+        <div class="campo"><label for="c_cid">Cidade</label><input id="c_cid" name="cidade" autocomplete="address-level2"></div>
+      </div>
+      <input type="hidden" id="c_int" name="interesse">
+      <div class="campo"><label for="c_msg">Mensagem <span class="dica">(opcional)</span></label><textarea id="c_msg" name="mensagem"></textarea></div>
+      <button class="btn btn-pri" type="submit">Quero receber a ligação</button>
+      <div class="aviso" role="status"></div>
+      <p class="privado">Usamos seus dados só para falar com você sobre o seu pedido.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="selo-rodape" role="img" aria-label="Gabriel Motorhomes"><span class="marca"><svg class="sb" viewBox="0 0 560 565" aria-hidden="true"><defs><clipPath id="gmc2"><circle cx="275" cy="283" r="168"/></clipPath></defs><path d="M443.5 141.6 A220 220 0 1 0 495 283" fill="none" stroke="#17414F" stroke-width="56"/><rect x="258" y="248" width="267" height="57" fill="#17414F"/><g clip-path="url(#gmc2)"><path d="M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z" fill="#4C8B63"/><path d="M218 442 L285 362 L348 438 L348 520 L218 520Z" fill="#7FB08F"/></g><circle cx="191" cy="183" r="33" fill="#C4A35A"/><path d="M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z" fill="#4C8B63"/><rect x="258" y="212" width="165" height="6" fill="#C4A35A"/><rect x="276" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="313" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="350" y="172" width="18" height="38" rx="3" fill="#F3F1EA"/><path d="M380 167 H393 L405 192 H380Z" fill="#F3F1EA"/><circle cx="295" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="295" cy="232" r="5" fill="#4C8B63"/><circle cx="390" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="390" cy="232" r="5" fill="#4C8B63"/></svg><span class="nm"><b>Gabriel<sup>®</sup></b><span class="mc"><small>MOTORHOMES</small><span class="cid"><i></i>GRAMADO / RS<i></i></span></span></span></span></div>
+    <div>
+      <p style="margin:0">Motorhomes novos e seminovos<br>Gramado / RS · Serra Gaúcha</p>
+      <p style="margin:8px 0 0"><span id="rodTel"></span> · <a id="rodMail" href="#"></a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="galeria" id="galeria" aria-labelledby="galTitulo">
+  <div class="gal-topo"><h3 id="galTitulo"></h3><button class="btn btn-cont" id="galFechar" type="button" style="min-height:52px;padding:8px 20px">Fechar ✕</button></div>
+  <div class="gal-corpo">
+    <div class="gal-esq"><button type="button" class="palco" id="palco" data-foco="ext" aria-label="Ver fotos em tela inteira"></button><div class="bt-fotos" id="btFotos"></div></div>
+    <div class="gal-info" id="galInfo"></div>
+  </div>
+</dialog>
+
+<dialog class="foco" id="foco" aria-labelledby="focoTit">
+  <div class="foco-topo"><h4 id="focoTit"></h4><button type="button" class="foco-x" id="focoX" aria-label="Fechar fotos">✕</button></div>
+  <div class="foco-palco" id="focoPalco"></div>
+  <div class="foco-min" id="focoMin"></div>
+</dialog>
+
+<dialog class="ligar" id="dlgLigar" aria-labelledby="ligTit">
+  <form class="form" id="formLigar" novalidate>
+    <h3 id="ligTit">Desejo receber uma ligação</h3>
+    <p id="ligSobre" style="margin:-6px 0 14px"></p>
+    <div class="escondido" aria-hidden="true"><label>Não preencha<input name="site_extra" tabindex="-1" autocomplete="off"></label></div>
+    <input type="hidden" name="interesse" id="l_int">
+    <div class="campo"><label for="l_nome">Seu nome</label><input id="l_nome" name="nome" autocomplete="name" required></div>
+    <div class="campo"><label for="l_tel">Telefone / WhatsApp</label><input id="l_tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(54) 99999-9999"></div>
+    <button class="btn btn-pri" type="submit">Quero que me liguem</button>
+    <button class="btn btn-cont" type="button" id="ligFechar" style="margin-top:10px">Fechar</button>
+    <div class="aviso" role="status"></div>
+  </form>
+</dialog>
+
+<a class="btn btn-zap flutuante" id="zapFlutuante" href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
+  <span>Falar no WhatsApp</span>
+</a>
+
+<script>
+(function(){
+  var C = window.GM_CONFIG || {};
+  var $ = function(s){return document.querySelector(s)};
+  function zap(msg){ return 'https://wa.me/' + C.WHATSAPP + '?text=' + encodeURIComponent(msg || 'Olá! Vim pelo site da Gabriel Motorhomes e gostaria de mais informações.'); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+  function brl(n){ n = Number(n); return isFinite(n) && n > 0 ? n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}) : 'Consulte'; }
+  function num(n){ n = Number(n); return isFinite(n) && n > 0 ? n.toLocaleString('pt-BR') : '—'; }
+
+  // Contatos
+  $('#telTopo').textContent = '📞 Ligue: ' + C.TELEFONE_EXIBICAO;
+  $('#telTopo').href = 'tel:+' + C.WHATSAPP;
+  $('#cZap').href = zap(); $('#zapFlutuante').href = zap(); $('#cZapTxt').textContent = C.TELEFONE_EXIBICAO;
+  $('#cTel').href = 'tel:+' + C.WHATSAPP; $('#cTelTxt').textContent = C.TELEFONE_EXIBICAO;
+  $('#cMail').href = 'mailto:' + C.EMAIL; $('#cMailTxt').textContent = C.EMAIL;
+  $('#rodTel').textContent = C.TELEFONE_EXIBICAO; $('#rodMail').textContent = C.EMAIL; $('#rodMail').href = 'mailto:' + C.EMAIL;
+  $('#zapNovos').href = zap('Olá! Tenho interesse em um motorhome novo e gostaria da ajuda do Gabriel para escolher.');
+
+  // Tamanho da letra
+  var tam = 20;
+  try { tam = Number(localStorage.getItem('gm_fs')) || 20; } catch(e){}
+  function aplica(){ document.documentElement.style.setProperty('--fs', tam + 'px'); try{localStorage.setItem('gm_fs', tam)}catch(e){} }
+  aplica();
+  $('#mais').onclick = function(){ tam = Math.min(28, tam + 2); aplica(); };
+  $('#menos').onclick = function(){ tam = Math.max(16, tam - 2); aplica(); };
+
+  // Menu celular
+  var bm = $('#abrirMenu'), menu = $('#menu');
+  bm.onclick = function(){ var a = menu.classList.toggle('aberto'); bm.setAttribute('aria-expanded', a); };
+  menu.addEventListener('click', function(e){ if (e.target.tagName === 'A') { menu.classList.remove('aberto'); bm.setAttribute('aria-expanded', false); } });
+
+  // Desenho padrão quando não há foto
+  var desenho = '<svg viewBox="0 0 320 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto em breve"><rect width="320" height="200" fill="#E6E2D6"/><path d="M0 150 L70 90 L120 130 L180 70 L250 140 L320 100 V200 H0Z" fill="#7FB08F"/><circle cx="260" cy="50" r="20" fill="#C4A35A"/><g transform="translate(95 118)"><path d="M0 10 Q0 0 10 0 H95 Q105 0 111 9 L124 30 V46 H0Z" fill="#17414F"/><rect x="10" y="9" width="18" height="13" rx="2" fill="#F3F1EA"/><rect x="34" y="9" width="18" height="13" rx="2" fill="#F3F1EA"/><circle cx="26" cy="48" r="10" fill="#15181B"/><circle cx="100" cy="48" r="10" fill="#15181B"/></g><text x="160" y="190" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#17414F">Fotos em breve</text></svg>';
+
+  var LISTA = [];
+
+  // Instagram (opcional)
+  if (C.INSTAGRAM) {
+    var ig = String(C.INSTAGRAM).replace(/^@/, '');
+    var a = document.createElement('a'); a.className = 'canal'; a.href = 'https://www.instagram.com/' + encodeURIComponent(ig) + '/'; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = '<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div><div><strong>Instagram</strong><span>@' + esc(ig) + '</span></div>';
+    document.querySelector('.canais').appendChild(a);
+  }
+
+  function fotoUrl(u, w){
+    u = String(u || '').trim(); if (!u) return '';
+    var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/);
+    if (m) u = m[1];
+    if (/^[\w-]{20,}$/.test(u)) return 'https://lh3.googleusercontent.com/d/' + u + '=w' + (w || 1200);
+    return /^https?:\/\//.test(u) ? u : '';
+  }
+  function ytId(u){ var m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
+  var IC = {
+    viaja: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.5 6 15.5a1.5 1.5 0 0 0 1.5 1.3H13"/><circle cx="10.5" cy="4" r="2"/><path d="M10 7.2l1 5.8h5.5l1 6.5"/><path d="M4 20.5h9"/><path class="cinto" d="M12.4 7.4 9.2 12.4"/></svg>',
+    cnh: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h4.5M14 13.5h3"/></svg>',
+    dorme: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6v13M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="6.5" cy="11.5" r="1.8"/></svg>',
+    ano: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    km: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5l4-4"/><circle cx="12" cy="14" r="1.3"/><path d="M7 20h10"/></svg>',
+    tam: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M6 9l-3 3 3 3M18 9l3 3-3 3"/><path d="M8 7v2M12 6v3M16 7v2"/></svg>',
+    comb: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3.5 21h13M5 10h10"/><path d="M15 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>',
+    cambio: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="6" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><path d="M6 6.6v10.8M12 6.6v10.8M18 6.6V12H6"/></svg>'
+  };
+  function ficha(ic, rot, val){ return val ? '<li title="' + rot + '" aria-label="' + rot + ': ' + esc(val) + '">' + IC[ic] + '<span><b>' + esc(val) + '</b></span></li>' : ''; }
+  function fichas(v){
+    var p = function(n){ return n ? n + (Number(n) === 1 ? ' pessoa' : ' pessoas') : ''; };
+    return '<ul class="fichas">' +
+      ficha('viaja', 'Viaja', p(v.assentos) || 'Consulte') + ficha('dorme', 'Dorme', p(v.leitos) || 'Consulte') +
+      ficha('cnh', 'Habilitação', v.habilitacao ? 'Categoria ' + v.habilitacao : 'Consulte') +
+      ficha('ano', 'Ano', v.ano) + ficha('km', 'Km', v.km !== '' && v.km != null ? num(v.km) + ' km' : '') +
+      ficha('tam', 'Tamanho', v.comprimento ? String(v.comprimento).replace('.', ',') + ' m' : '') +
+      ficha('comb', 'Combustível', v.combustivel) + ficha('cambio', 'Câmbio', v.cambio) + '</ul>';
+  }
+  function nomeV(v){ return [v.marca, v.modelo].filter(Boolean).join(' '); }
+  function msgZap(v){ return 'Olá! Tenho interesse no ' + nomeV(v) + ' ' + (v.ano || '') + ' (cód. ' + v.id + ') que vi no site.'; }
+  var ICONES = [[/piloto autom/i,'🎛️'],[/teto solar|claraboia/i,'🌤️'],[/maxiclima|exaustor|ventila/i,'🌀'],[/ar.?condicionado|climatiz/i,'❄️'],[/aquecedor|calefa/i,'🔥'],[/solar/i,'☀️'],[/inversor|bateria/i,'🔋'],[/gerador/i,'⚡'],[/sapata|nivelad/i,'🛠️'],[/toldo/i,'⛱️'],[/toalheiro/i,'♨️'],[/lava|secadora/i,'🧺'],[/lou[cç]a|pratos|talheres/i,'🍽️'],[/micro.?ondas|forno/i,'🍲'],[/cozinha|fog[aã]o|cooktop/i,'🍳'],[/\btvs?\b|televis/i,'📺'],[/c[aâ]mera|r[eé]\b/i,'📷'],[/banheiro|chuveiro|\bwc\b|\bbox\b/i,'🚿'],[/[aá]gua quente|boiler/i,'♨️'],[/geladeira|refrigerador|freezer/i,'🧊'],[/cama/i,'🛏️'],[/banco|poltrona|assento/i,'💺'],[/escada/i,'🪜'],[/ilumina|\bluz|\bled/i,'💡'],[/janela/i,'🪟'],[/\baros?\b|rodas?\b|pneu/i,'🛞'],[/moto/i,'🏍️'],[/tulha|bagageiro|ba[uú]\b|bagagem/i,'🧳'],[/bicicleta|bike/i,'🚲'],[/wi.?fi|internet|starlink/i,'📶'],[/cervej|chopeira/i,'🍺'],[/\bsom\b|r[aá]dio|multim/i,'🎵'],[/engate|reboque/i,'🔗'],[/tanque|caixa d/i,'💧'],[/churrasq/i,'🍖']];
+  function icone(o){ for (var i = 0; i < ICONES.length; i++) if (ICONES[i][0].test(o)) return ICONES[i][1]; return ''; }
+  function marcaHtml(v){
+    if (!v.marca) return '';
+    return '<div class="marca-mh">' + (v.marcaLogo ? '<img src="' + esc(v.marcaLogo) + '" alt="' + esc(v.marca) + '" loading="lazy">' : '<span>' + esc(v.marca) + '</span>') + '</div>';
+  }
+  function opcResumo(v){
+    var o = (v.opcionais || []).filter(icone); if (!o.length) return '';
+    return '<div class="opc-mini" title="Itens">' + o.slice(0, 6).map(function(x){ return '<span title="' + esc(x) + '">' + icone(x) + '</span>'; }).join('') + (o.length > 6 ? '<span class="mais">+' + (o.length - 6) + '</span>' : '') + '</div>';
+  }
+  function opcLista(v){
+    var o = v.opcionais || []; if (!o.length) return '';
+    return '<h4 class="opc-tit">Itens deste motorhome (' + o.length + ')</h4><ul class="opc-lista">' + o.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  }
+
+  function card(v){
+    var f = fotoUrl((v.fotos || [])[0], 900);
+    var n = (v.fotos || []).length, temVideo = !!ytId(v.video);
+    var etq = v.situacao === 'Reservado' ? '<span class="etq res">Reservado</span>' : (v.destaque === 'SIM' ? '<span class="etq">Destaque</span>' : '');
+    var qtd = (n > 1 || temVideo) ? '<span class="qtd">📷 ' + n + ' foto' + (n === 1 ? '' : 's') + (temVideo ? ' · ▶ vídeo' : '') + '</span>' : '';
+    return '<article class="card"><button type="button" class="foto" data-abrir="' + esc(v.id) + '" aria-label="Ver fotos do ' + esc(nomeV(v)) + '">' + (f ? '<img loading="lazy" src="' + esc(f) + '" alt="">' : desenho) + etq + qtd + '</button>' +
+      '<div class="corpo">' + marcaHtml(v) + '<h3>' + esc(v.modelo) + '</h3>' + fichas(v) + opcResumo(v) +
+      '<div class="preco">' + brl(v.preco) + '</div>' +
+      '<div class="acoes"><button class="btn btn-pri" data-abrir="' + esc(v.id) + '">Ver fotos e detalhes</button>' +
+      '<a class="btn btn-zap" target="_blank" rel="noopener" href="' + esc(zap(msgZap(v))) + '">Perguntar no WhatsApp</a>' +
+      '<button class="btn btn-cont" type="button" data-ligar="' + esc(nomeV(v) + ' ' + (v.ano || '') + ' (' + v.id + ')') + '">Desejo receber uma ligação</button></div></div></article>';
+  }
+  function preco(v){ var p = Number(v.preco); return p > 0 ? p : Infinity; }
+  function render(){
+    var box = $('#listaEstoque');
+    var ord = LISTA.slice().sort(function(a, b){ return preco(a) - preco(b); });
+    var dest = ord.filter(function(v){ return v.destaque === 'SIM'; }).slice(0, 3);
+    var resto = ord.filter(function(v){ return dest.indexOf(v) < 0; });
+    $('#destaques').hidden = !dest.length;
+    $('#listaDestaques').innerHTML = dest.map(card).join('');
+    $('#titTodos').hidden = !(dest.length && resto.length);
+    if (!ord.length){
+      box.innerHTML = '<div class="vazio"><h3>Novos motorhomes chegando</h3><p>Conte para nós o que você procura e avisamos assim que chegar.</p><a class="btn btn-pri" href="#contato">Quero ser avisado</a></div>';
+      return;
+    }
+    box.innerHTML = resto.map(card).join('');
+  }
+
+  // Galeria (tela inteira) + fotos externas / internas
+  var G = { v: null, grupos: {}, g: 'ext', i: 0 };
+  var NOMES_G = { ext: 'Fotos externas', int: 'Fotos internas', video: 'Vídeo' };
+  function itensFotos(lista){ return (lista || []).map(function(f){ return { url: fotoUrl(f, 1800), mini: fotoUrl(f, 200) }; }).filter(function(x){ return x.url; }); }
+  function btF(g, ic, nome, q){ return '<button type="button" data-foco="' + g + '"' + (q ? '' : ' disabled') + '><span class="bi" aria-hidden="true">' + ic + '</span><span><b>' + nome + '</b><small>' + (q ? q + (q === 1 ? ' foto' : ' fotos') : 'em breve') + '</small></span></button>'; }
+  function abrir(id, semHash){
+    var v = LISTA.filter(function(x){ return String(x.id) === String(id); })[0]; if (!v) return;
+    G.v = v;
+    G.grupos = { ext: itensFotos(v.fotos), int: itensFotos(v.fotosInternas) };
+    var y = ytId(v.video); G.grupos.video = y ? [{ video: y }] : [];
+    $('#galTitulo').textContent = nomeV(v);
+    var capa = G.grupos.ext[0] || G.grupos.int[0];
+    $('#palco').innerHTML = capa ? '<img src="' + esc(capa.url) + '" alt="Foto de destaque do ' + esc(nomeV(v)) + '"><span class="lupa">🔍 Toque para ampliar</span>' : desenho;
+    $('#palco').setAttribute('data-foco', G.grupos.ext.length ? 'ext' : 'int');
+    var n = function(g){ return G.grupos[g].length; };
+    $('#btFotos').innerHTML =
+      btF('ext', '📷', 'Fotos externas', n('ext')) + btF('int', '🛋️', 'Fotos internas', n('int')) +
+      (n('video') ? '<button type="button" data-foco="video"><span class="bi" aria-hidden="true">▶</span><span><b>Vídeo</b><small>assistir</small></span></button>' : '');
+    $('#galInfo').innerHTML = marcaHtml(v) + (v.situacao === 'Reservado' ? '<p><b>Este motorhome está reservado.</b> Fale com a gente sobre opções parecidas.</p>' : '') +
+      fichas(v) + opcLista(v) + (v.descricao ? '<p>' + esc(v.descricao).replace(/\n/g, '<br>') + '</p>' : '') +
+      '<div class="preco">' + brl(v.preco) + '</div><div class="acoes"><a class="btn btn-zap" target="_blank" rel="noopener" href="' + esc(zap(msgZap(v))) + '">Conversar no WhatsApp</a>' +
+      '<button class="btn btn-pri" type="button" data-ligar="' + esc(nomeV(v) + ' ' + (v.ano || '') + ' (' + v.id + ')') + '">Desejo receber uma ligação</button></div>';
+    var dlg = $('#galeria'); if (!dlg.open) dlg.showModal();
+    $('#galInfo').scrollTop = 0; dlg.scrollTop = 0;
+    if (!semHash) try { history.replaceState(null, '', '#mh-' + v.id); } catch(e){}
+  }
+  function verFoco(i){
+    var it = G.grupos[G.g] || []; if (!it.length) return;
+    G.i = (i + it.length) % it.length;
+    var x = it[G.i];
+    $('#focoTit').textContent = NOMES_G[G.g] + (it.length > 1 ? ' · ' + (G.i + 1) + ' de ' + it.length : '');
+    $('#focoPalco').innerHTML = (x.video
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/' + x.video + '?rel=0&autoplay=1" title="Vídeo do motorhome" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+      : '<img src="' + esc(x.url) + '" alt="' + NOMES_G[G.g] + ', foto ' + (G.i + 1) + ' de ' + it.length + '">') +
+      (it.length > 1 ? '<button class="seta esq" type="button" aria-label="Foto anterior" data-pass="-1">‹</button><button class="seta dir" type="button" aria-label="Próxima foto" data-pass="1">›</button>' : '');
+    [].forEach.call(document.querySelectorAll('#focoMin button'), function(b, k){ b.setAttribute('aria-current', k === G.i); if (k === G.i && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+  }
+  function abrirFoco(g, i){
+    if (!G.grupos[g] || !G.grupos[g].length) return;
+    G.g = g; var it = G.grupos[g];
+    $('#focoMin').innerHTML = it.length > 1 ? it.map(function(x, k){ return '<button type="button" data-ir="' + k + '" aria-label="Foto ' + (k + 1) + '"><img src="' + esc(x.mini) + '" alt="" loading="lazy"></button>'; }).join('') : '';
+    var d = $('#foco'); if (!d.open) d.showModal();
+    verFoco(i || 0);
+  }
+  function fecharFoco(){ var d = $('#foco'); if (d.open) d.close(); }
+  function fechar(){ fecharFoco(); var dlg = $('#galeria'); if (dlg.open) dlg.close(); }
+  $('#foco').addEventListener('close', function(){ $('#focoPalco').innerHTML = ''; });
+  $('#galeria').addEventListener('close', function(){ try { if (/^#mh-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch(e){} });
+  $('#galFechar').onclick = fechar;
+  $('#focoX').onclick = fecharFoco;
+  $('#galeria').addEventListener('click', function(e){
+    var f = e.target.closest('[data-foco]'); if (f && !f.disabled) return abrirFoco(f.getAttribute('data-foco'), 0);
+  });
+  $('#foco').addEventListener('click', function(e){
+    var p = e.target.closest('[data-pass]'); if (p) return verFoco(G.i + Number(p.getAttribute('data-pass')));
+    var r = e.target.closest('[data-ir]'); if (r) return verFoco(Number(r.getAttribute('data-ir')));
+    if (e.target === $('#focoPalco')) fecharFoco();
+  });
+  (function(){ var x0 = null;
+    $('#focoPalco').addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, { passive: true });
+    $('#focoPalco').addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) verFoco(G.i + (dx < 0 ? 1 : -1)); });
+  })();
+  document.addEventListener('keydown', function(e){
+    if (!$('#foco').open) return;
+    if (e.key === 'ArrowRight') verFoco(G.i + 1);
+    if (e.key === 'ArrowLeft') verFoco(G.i - 1);
+  });
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-abrir]'); if (a) return abrir(a.getAttribute('data-abrir'));
+    var ab = e.target.closest('[data-aba]');
+    if (ab) {
+      var novos = ab.getAttribute('data-aba') === 'novos';
+      $('#abaSemi').hidden = novos; $('#abaNovos').hidden = !novos;
+      [].forEach.call(document.querySelectorAll('.filtro-cat [data-aba]'), function(x){ x.setAttribute('aria-pressed', (x.getAttribute('data-aba') === 'novos') === novos); });
+      if (ab.tagName !== 'A') return;
+    }
+    var l = e.target.closest('[data-ligar]'); if (!l) return;
+    fechar();
+    var sobre = l.getAttribute('data-ligar');
+    $('#l_int').value = sobre;
+    $('#ligSobre').textContent = 'Sobre: ' + sobre;
+    var f = $('#formLigar'); f.querySelector('.aviso').className = 'aviso'; f.querySelector('.aviso').textContent = '';
+    $('#dlgLigar').showModal();
+    setTimeout(function(){ $('#l_nome').focus(); }, 50);
+  });
+  $('#ligFechar').onclick = function(){ $('#dlgLigar').close(); };
+  $('#dlgLigar').addEventListener('click', function(e){ if (e.target === this) this.close(); });
+
+  function abrirPeloLink(){ var m = location.hash.match(/^#mh-(.+)$/); if (m) abrir(decodeURIComponent(m[1]), true); }
+  window.addEventListener('hashchange', abrirPeloLink);
+
+  if (!C.API || C.API.indexOf('http') !== 0) { render(); }
+  else fetch(C.API + '?acao=estoque').then(function(r){return r.json()}).then(function(d){
+      LISTA = d.estoque || [];
+      render(); abrirPeloLink();
+    })
+    .catch(function(){ $('#listaEstoque').innerHTML = '<div class="vazio"><p>Não conseguimos carregar a lista agora. Chame a gente no WhatsApp que enviamos as opções.</p></div>'; });
+
+  // Formulários
+  function enviar(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var av = form.querySelector('.aviso'), bt = form.querySelector('button[type=submit]');
+      var d = {}, tipos = [];
+      new FormData(form).forEach(function(v,k){ if (k === 'interesses') tipos.push(v); else d[k] = v; });
+      d.interesses = tipos.join(', ');
+      av.className = 'aviso';
+      var faltando = [];
+      if (!d.nome || d.nome.trim().length < 2) faltando.push('seu nome');
+      if (!d.telefone || d.telefone.replace(/\D/g,'').length < 10) faltando.push('um telefone com DDD');
+      if (faltando.length){ av.className = 'aviso erro'; av.textContent = 'Por favor, preencha ' + faltando.join(' e ') + '.'; return; }
+      if (form.id === 'formVender') d.tipo = 'Quer vender';
+      else { d.tipo = 'Quer comprar'; d.descricao = 'Pediu para receber uma ligação.' + (d.mensagem ? ' Mensagem: ' + d.mensagem : ''); }
+      d.acao = 'lead';
+      bt.disabled = true; var txt = bt.textContent; bt.textContent = 'Enviando…';
+      fetch(C.API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d) })
+        .then(function(r){ return r.json(); })
+        .then(function(r){
+          if (!r.ok) throw new Error(r.erro);
+          form.reset();
+          if (form.id === 'formLigar') $('#l_int').value = d.interesse || '';
+          av.className = 'aviso ok';
+          av.textContent = 'Recebemos seu pedido, ' + d.nome.split(' ')[0] + '! Vamos entrar em contato em breve. Obrigado.';
+        })
+        .catch(function(){
+          av.className = 'aviso erro';
+          av.innerHTML = 'Não conseguimos enviar agora. <a href="' + zap('Olá! Meu nome é ' + d.nome + '. ' + (d.mensagem || '')) + '" target="_blank" rel="noopener">Toque aqui para falar no WhatsApp</a>.';
+        })
+        .finally(function(){ bt.disabled = false; bt.textContent = txt; });
+    });
+  }
+  enviar($('#formVender')); enviar($('#formComprar')); enviar($('#formLigar'));
+})();
+</script>
+</body>
+</html>
