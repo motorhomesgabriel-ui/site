@@ -74,7 +74,8 @@ a{color:var(--petroleo)}
 
 /* Hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--petroleo-esc)}
-.hero .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zoom 22s ease-out forwards}
+.hero .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 4s ease-out}
+.hero .fundo.ativo{opacity:1;transform:scale(1)}
 @keyframes zoom{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,30,38,.82) 0%,rgba(11,30,38,.55) 38%,rgba(11,30,38,0) 66%),linear-gradient(0deg,rgba(11,30,38,.55) 0%,rgba(11,30,38,0) 40%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:120px;max-width:1360px}
@@ -276,7 +277,7 @@ dialog.ligar .form{box-shadow:none}
 /* Animação ao rolar */
 .sobe{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .sobe.visivel{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.sobe{opacity:1;transform:none;transition:none}.hero .fundo{animation:none;transform:none}.rolar i{animation:none}}
+@media (prefers-reduced-motion:reduce){.sobe{opacity:1;transform:none;transition:none}.hero .fundo{transform:none!important;transition:opacity .8s ease}.rolar i{animation:none}}
 
 @media (max-width:1050px){
   .menu{position:fixed;top:var(--topo);left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 24px;box-shadow:0 20px 30px rgba(0,0,0,.1);display:none}
@@ -308,6 +309,7 @@ dialog.ligar .form{box-shadow:none}
   .quem .wrap{padding-top:80px;padding-bottom:80px}
   .rolar{display:none}
   .hero .wrap{padding-bottom:70px}
+  .hero .fundo{object-position:70% center}
 }
 </style>
 </head>
@@ -330,10 +332,14 @@ dialog.ligar .form{box-shadow:none}
 
 <main id="conteudo">
 <section class="hero" id="inicio">
-  <img class="fundo" src="../img/gramado-lago-negro.jpg" alt="Motorhome da Gabriel Motorhomes às margens do Lago Negro, em Gramado" fetchpriority="high">
+  <img class="fundo ativo" src="../img/gramado-lago-negro.jpg" alt="Motorhome da Gabriel Motorhomes às margens do Lago Negro, em Gramado" fetchpriority="high">
+  <img class="fundo" src="https://lh3.googleusercontent.com/d/1MGz2JylKeaFdwhA2Q3n--koKWZCkpfoH=w1920" alt="Motorhome nas montanhas com neve" loading="lazy">
+  <img class="fundo" src="https://lh3.googleusercontent.com/d/1Vx71DgLfDxwXDTl78oXaFO3AzWlNJ7Dw=w1920" alt="Motorhome na orla de Copacabana, no Rio de Janeiro" loading="lazy">
+  <img class="fundo" src="https://lh3.googleusercontent.com/d/1EU-NJ4tUlzDOTq-5qzwtIlUybNQzLirY=w1920" alt="Motorhome em mirante da Serra do Rio do Rastro" loading="lazy">
+  <img class="fundo" src="https://lh3.googleusercontent.com/d/1E2LCwAklS0ve-NPQhXhw5on35pgr2iBC=w1920" alt="Casal com motorhome em mirante na serra" loading="lazy">
   <div class="wrap">
     <div class="olho" style="color:var(--dourado-cl)">Gramado · Serra Gaúcha</div>
-    <h1>Acordar cada dia em <em>um lugar novo.</em></h1>
+    <h1>Acordar cada dia em <em>um novo lugar.</em></h1>
     <p>A Gabriel Motorhomes ajuda você a realizar esse sonho, com conversa de verdade e calma em cada detalhe.</p>
     <div class="acoes">
       <a class="bt bt-branco" href="#novos">Motorhomes novos</a>
@@ -542,6 +548,13 @@ dialog.ligar .form{box-shadow:none}
   $('#rodTel').textContent = C.TELEFONE_EXIBICAO || ''; $('#rodMail').textContent = C.EMAIL || ''; $('#rodMail').href = 'mailto:' + C.EMAIL;
   $('#zapNovos').href = zap('Olá! Tenho interesse em um motorhome novo e gostaria da ajuda do Gabriel para escolher.');
   $('#ano').textContent = new Date().getFullYear();
+
+  // Fotos do topo: troca a cada 3 segundos
+  (function(){
+    var fs = document.querySelectorAll('.hero .fundo'), k = 0;
+    if (fs.length < 2) return;
+    setInterval(function(){ fs[k].classList.remove('ativo'); k = (k + 1) % fs.length; fs[k].classList.add('ativo'); }, 3000);
+  })();
 
   // Fotos de Gramado no fundo do Quem somos: troca a cada 5 segundos
   (function(){
